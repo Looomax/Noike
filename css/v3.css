@@ -1,22 +1,22 @@
 /* V3 alternative : « Levez le voile » devient le hero, la navbar flotte par-dessus.
    Tout est limité à body.v3 : l'original (index.html) n'est pas touché. */
 
-/* ---------- Navbar : noire transparente sur le hero, blanche dès qu'on en sort (classe hero-out posée par main.js) ---------- */
+/* ---------- Navbar : totalement transparente (texte blanc) sur le hero, blanche dès qu'on en sort (classe hero-out posée par main.js) ---------- */
 .v3 .site-header {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 50;
-  background: rgba(17, 17, 17, 0.35);
-  -webkit-backdrop-filter: blur(20px) saturate(1.4);
-  backdrop-filter: blur(20px) saturate(1.4);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12);
+  background: transparent;
+  box-shadow: none;
   transition: background-color 400ms var(--ease-out), box-shadow 400ms var(--ease-out);
 }
 
 .v3.hero-out .site-header {
   background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  backdrop-filter: blur(20px) saturate(1.4);
   box-shadow: 0 1px 0 var(--color-border);
 }
 
