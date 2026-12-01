@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="css/sections.css">
   <link rel="stylesheet" href="css/guide.css?v=4">
   <link rel="stylesheet" href="css/page.css?v=72">
-  <link rel="stylesheet" href="css/v3.css?v=1">
+  <link rel="stylesheet" href="css/v3.css?v=2">
 </head>
 <body class="v3">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -67,7 +67,7 @@
 
 <main id="contenu">
 
-  <!-- V3 : « Levez le voile » est le hero. À l'arrivée : seulement le titre, le verre sur le visage. Au scroll : le verre se retire, puis texte, cartes et bouton apparaissent. Le menu n'apparaît qu'une fois tout dévoilé. -->
+  <!-- V3 : « Levez le voile » est le hero. À l'arrivée : seulement le titre, le verre sur le visage. Au chargement : titre, paragraphe et bouton. Au scroll : le verre se retire et les 3 cartes apparaissent en même temps. Menu noir transparent, blanc après le hero. -->
   <section class="voile" id="hero" data-voile data-voile-delay="0.15" data-glass-start="0.05" data-glass-end="0.6" aria-labelledby="t-voile">
     <div class="voile__sticky">
       <div class="container">
@@ -76,9 +76,9 @@
           <img class="voile__layer voile__layer--1" src="assets/img/lever-voile.jpg" alt="" width="2613" height="1254">
           <div class="voile__content">
             <h1 class="voile__title" id="t-voile"><span class="w" style="--i:0">Levez</span> <span class="w" style="--i:1">le</span> <span class="w" style="--i:2">voile</span> <span class="w" style="--i:3">sur</span> <span class="w" style="--i:4">vos</span> <span class="w" style="--i:5">candidats</span></h1>
-            <p class="voile__text rv" style="--s:.58;--d:.14">Trois angles pour comprendre une personne, trois lectures, jamais de score.</p>
+            <p class="voile__text voile__in" style="--n:0">Noike accompagne les recruteurs dans l’évaluation des candidats à travers trois dimensions complémentaires : personnalité, motivations et raisonnement. Une approche structurée pour éclairer chaque décision.</p>
             <div class="reads" role="img" aria-label="Aperçu : trois cartes de lecture, personnalité, motivations et raisonnement, dont une signale un désaccord entre évaluateurs">
-              <div class="read rv" style="--s:.66;--d:.14" aria-hidden="true">
+              <div class="read rv" style="--s:.12;--d:.30" aria-hidden="true">
                 <p class="read__label">Personnalité</p>
                 <div class="sk-row"><i class="sk sk--dark" style="--w:62%"></i><i class="sk sk--lit" style="--w:24%"></i></div>
                 <div class="sk-row"><i class="sk sk--dark" style="--w:38%"></i><i class="sk sk--lit" style="--w:30%"></i></div>
@@ -86,19 +86,19 @@
                 <span class="badge badge--dark">Désaccord</span>
                 <div class="sk-row"><i class="sk sk--dark" style="--w:55%"></i><i class="sk sk--lit" style="--w:28%"></i></div>
               </div>
-              <div class="read rv" style="--s:.74;--d:.14" aria-hidden="true">
+              <div class="read rv" style="--s:.24;--d:.30" aria-hidden="true">
                 <p class="read__label">Motivations</p>
                 <div class="sk-row"><i class="sk sk--dark" style="--w:48%"></i><i class="sk sk--lit" style="--w:34%"></i></div>
                 <div class="sk-row"><i class="sk sk--dark" style="--w:66%"></i><i class="sk sk--lit" style="--w:20%"></i></div>
                 <div class="sk-row"><i class="sk sk--dark" style="--w:40%"></i><i class="sk sk--lit" style="--w:32%"></i></div>
               </div>
-              <div class="read rv" style="--s:.82;--d:.14" aria-hidden="true">
+              <div class="read rv" style="--s:.36;--d:.30" aria-hidden="true">
                 <p class="read__label">Raisonnement</p>
                 <div class="sk-row"><i class="sk sk--dark" style="--w:58%"></i><i class="sk sk--lit" style="--w:26%"></i></div>
                 <div class="sk-row"><i class="sk sk--dark" style="--w:44%"></i><i class="sk sk--lit" style="--w:30%"></i></div>
               </div>
             </div>
-            <a class="btn btn--light rv" style="--s:.88;--d:.12" href="#">Essayez maintenant</a>
+            <a class="btn btn--light voile__in" style="--n:1" href="#">Essayez maintenant</a>
           </div>
         </div>
       </div>
@@ -653,7 +653,7 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=3" defer></script>
+<script src="js/main.js?v=4" defer></script>
 <script src="js/guide.js" defer></script>
 <script src="js/page.js?v=4" defer></script>
 <script src="js/glass.js?v=7" defer></script>

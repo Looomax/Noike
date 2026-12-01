@@ -109,11 +109,7 @@
     let locked = false;
 
     const clamp = (value) => Math.min(1, Math.max(0, value));
-    const setProgress = (p) => {
-      voile.style.setProperty("--p", p.toFixed(4));
-      /* Tout est dévoilé : la page peut afficher son menu (utilisé par la V3, ignoré ailleurs) */
-      document.body.classList.toggle("voile-done", p >= 0.995);
-    };
+    const setProgress = (p) => voile.style.setProperty("--p", p.toFixed(4));
 
     const update = () => {
       ticking = false;
@@ -152,5 +148,17 @@
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     update();
+  }
+
+  /* Menu : classe hero-out sur <body> quand on est sorti du hero « Levez le voile » (utilisée par la V3, ignorée ailleurs) */
+  const heroEl = document.querySelector("[data-voile]");
+  const headerEl = document.querySelector(".site-header");
+  if (heroEl && headerEl) {
+    const checkHero = () => {
+      document.body.classList.toggle("hero-out", heroEl.getBoundingClientRect().bottom <= headerEl.offsetHeight);
+    };
+    window.addEventListener("scroll", checkHero, { passive: true });
+    window.addEventListener("resize", checkHero);
+    checkHero();
   }
 })();

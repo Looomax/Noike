@@ -1,16 +1,22 @@
 /* V3 alternative : « Levez le voile » devient le hero, la navbar flotte par-dessus.
    Tout est limité à body.v3 : l'original (index.html) n'est pas touché. */
 
-/* ---------- Navbar blanche, collée en haut, pleine largeur ---------- */
+/* ---------- Navbar : noire transparente sur le hero, blanche dès qu'on en sort (classe hero-out posée par main.js) ---------- */
 .v3 .site-header {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 50;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(17, 17, 17, 0.35);
   -webkit-backdrop-filter: blur(20px) saturate(1.4);
   backdrop-filter: blur(20px) saturate(1.4);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: background-color 400ms var(--ease-out), box-shadow 400ms var(--ease-out);
+}
+
+.v3.hero-out .site-header {
+  background: rgba(255, 255, 255, 0.92);
   box-shadow: 0 1px 0 var(--color-border);
 }
 
@@ -21,10 +27,34 @@
 
 .v3 .logo,
 .v3 .nav__link {
+  color: #fff;
+  transition: color 400ms var(--ease-out);
+}
+
+.v3.hero-out .logo,
+.v3.hero-out .nav__link {
   color: var(--color-ink);
 }
 
+.v3 .site-header .btn--primary {
+  background: #fff;
+  border-color: #fff;
+  color: var(--color-ink);
+}
+
+.v3.hero-out .site-header .btn--primary {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: #fff;
+}
+
 .v3 .nav-toggle {
+  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.v3.hero-out .nav-toggle {
   border-color: var(--color-border);
   background: var(--color-white);
   color: var(--color-ink);
@@ -41,14 +71,23 @@
     left: 0;
     right: 0;
     border: 0;
-    border-top: 1px solid var(--color-border);
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 0;
-    background: var(--color-white);
+    background: rgba(17, 17, 17, 0.88);
     -webkit-backdrop-filter: blur(20px) saturate(1.4);
     backdrop-filter: blur(20px) saturate(1.4);
   }
 
+  .v3.hero-out .nav {
+    border-top-color: var(--color-border);
+    background: var(--color-white);
+  }
+
   .v3 .nav__link {
+    border-bottom-color: rgba(255, 255, 255, 0.15);
+  }
+
+  .v3.hero-out .nav__link {
     border-bottom-color: var(--color-border);
   }
 }
@@ -115,21 +154,8 @@
   animation: none;
 }
 
-/* ---------- Menu : caché à l'arrivée, il apparaît quand tout est dévoilé (classe voile-done posée par main.js) ----------
-   Sans JavaScript ou avec « animations réduites » (pas de classe js-anim), il reste visible en permanence. */
-.js-anim .v3 .site-header {
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-100%);
-  transition:
-    opacity 400ms var(--ease-out),
-    transform 400ms var(--ease-out),
-    visibility 0s linear 400ms;
-}
-
-.js-anim .v3.voile-done .site-header {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-  transition-delay: 0s;
+/* ---------- Paragraphe et bouton du hero : apparaissent au chargement (flou → net), après le titre ---------- */
+.v3 .voile__in {
+  animation: focus-in 900ms var(--ease-out) both;
+  animation-delay: calc(var(--n) * 120ms + 700ms);
 }
