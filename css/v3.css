@@ -303,4 +303,5 @@ html.is-loading {
 
 .v4 .seul__step p {
   grid-column: 2;
+  color: color-mix(in srgb, var(--color-on-dark-muted) calc(var(--t) * 100%), var(--color-ink));
 }
