@@ -170,8 +170,11 @@
   background: rgba(255, 255, 255, 0.14);
 }
 
-.tx-plan__name {
+.tx-plan__badge ~ .tx-plan__name {
   padding-right: calc(110rem / 16);
+}
+
+.tx-plan__name {
   font-size: var(--fs-h3);
   font-weight: var(--fw-semibold);
   line-height: 1.2;
@@ -181,6 +184,10 @@
   color: var(--color-text-muted);
   font-size: var(--fs-body-s);
   line-height: 1.4;
+}
+
+.tx-plan--pro .tx-plan__name {
+  color: var(--color-on-dark);
 }
 
 .tx-plan--pro .tx-plan__who,
