@@ -170,6 +170,22 @@
   --section-gap: clamp(9rem, 18vw, calc(320rem / 16));
 }
 
+/* V4 : l'icône « i » du comparatif se pose juste à droite du dernier mot du titre, même quand il passe sur deux lignes */
+.v4 .tiprow {
+  display: block;
+  text-wrap: balance;
+}
+
+.v4 .tiprow .display {
+  display: inline;
+}
+
+.v4 .tiprow .tip {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: var(--gap-s);
+}
+
 /* V4 : le comparatif fait partie de la section Tarifs, il la suit de près */
 .v4 .tarifs4 + .compare-section {
   margin-top: var(--gap-3xl);
