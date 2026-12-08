@@ -196,7 +196,30 @@
 
 .tx-plan--pro .tx-plan__who,
 .tx-plan--pro .tx-price__per,
-.tx-plan--pro .tx-quota__rec {
+.tx-plan--pro .tx-quota__row {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: var(--gap-s);
+  margin-top: 4px;
+}
+
+.tx-quota__col {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.tx-qico {
+  width: 26px;
+  height: 26px;
+  color: var(--color-ink);
+}
+
+.tx-plan--pro .tx-qico {
+  color: var(--color-on-dark);
+}
+
+.tx-quota__rec {
   color: var(--color-on-dark-muted);
 }
 
