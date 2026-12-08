@@ -393,8 +393,10 @@
     min-height: 5.6em;
   }
 
+  /* La carte sombre dépasse en haut ; son contenu est redescendu d'autant pour rester aligné avec les autres */
   .tx-plans .tx-plan--pro {
     margin-top: calc(-1 * var(--gap-s));
+    padding-top: calc(32rem / 16 + var(--gap-s));
   }
 }
 
