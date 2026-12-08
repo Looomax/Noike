@@ -249,8 +249,9 @@ html.is-loading {
 
 .v4 .seul__sticky::before {
   content: "";
-  position: absolute;
+  position: fixed;   /* l'image reste fixe dans l'écran, elle ne suit pas le scroll */
   inset: 0;
+  z-index: -1;
   pointer-events: none;
   opacity: clamp(0, calc((var(--t) - 0.97) * 33), 1);   /* l'image n'apparaît que quand le fond est presque noir */
   background: url("../assets/img/light-background.jpg") top right -200px / 100% auto no-repeat;
