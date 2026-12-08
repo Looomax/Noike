@@ -286,8 +286,3 @@ html.is-loading {
     padding-top: var(--gap-l);
   }
 }
-
-/* Petit texte sous le titre d'une étape : taille body, juste un petit espace au-dessus */
-.v4 .seul__step p {
-  margin-top: var(--gap-xs);
-}
