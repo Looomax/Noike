@@ -175,13 +175,10 @@
   margin-top: var(--gap-3xl);
 }
 
-/* V4 : « Vous démarrez seul » a un titre long, sa colonne de gauche est élargie pour éviter les retours à la ligne */
+/* V4 : « Vous démarrez seul » n'a pas de paragraphe central : le titre occupe les deux premières colonnes, la liste reste à droite */
 @media (min-width: 53.8125rem) {
-  .v4 .seul .split {
-    grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
-  }
-
   .v4 .seul .split__head {
+    grid-column: 1 / 3;
     max-width: none;
   }
 }
