@@ -462,7 +462,8 @@
 .tx-table {
   width: 100%;
   min-width: calc(680rem / 16);
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   font-size: var(--fs-body-s);
 }
 
@@ -493,22 +494,29 @@
 
 .tx-group th {
   padding: calc(14rem / 16) var(--gap-s);
-  border-block: calc(6rem / 16) solid transparent;
+  border-top: 0;
   border-radius: var(--radius-panel);
   background: rgba(17, 17, 17, 0.06);
-  background-clip: padding-box;
   color: var(--color-ink);
   font-family: var(--font-ui);
   font-size: var(--fs-label);
   font-weight: var(--fw-semibold);
   letter-spacing: var(--tracking-label);
+  line-height: 1;
   text-align: left;
   text-transform: uppercase;
+  vertical-align: middle;
 }
 
-/* Espace avant chaque groupe (sauf le premier) : bordure transparente, la bande ne la remplit pas */
-.tx-table tbody tr:not(:first-child).tx-group > th {
-  border-top-width: var(--gap-m);
+/* Pas de filet entre un titre de groupe et sa première ligne ; espace vide avant chaque groupe */
+.tx-group + tr > * {
+  border-top: 0;
+}
+
+.tx-gap td {
+  height: var(--gap-m);
+  padding: 0;
+  border-top: 0;
 }
 
 /* Libellés des lignes alignés sur le texte des titres de groupe */
