@@ -74,7 +74,10 @@
 
 .tx-pill__note {
   margin-left: 8px;
-  color: var(--color-text-muted);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(17, 17, 17, 0.08);
+  color: var(--color-ink);
   font-size: var(--fs-small);
   font-weight: var(--fw-semibold);
 }
