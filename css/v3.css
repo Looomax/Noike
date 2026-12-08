@@ -286,3 +286,17 @@ html.is-loading {
     padding-top: var(--gap-l);
   }
 }
+
+/* Petit texte sous le titre d'une étape : même colonne que le titre (largeur inchangée), taille body */
+.v4 .seul__step {
+  align-content: center;
+  row-gap: var(--gap-xs);
+}
+
+.v4 .seul__step .big-text {
+  grid-row: 1 / span 2;
+}
+
+.v4 .seul__step p {
+  grid-column: 2;
+}
