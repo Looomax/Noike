@@ -493,9 +493,10 @@
 
 .tx-group th {
   padding: calc(14rem / 16) var(--gap-s);
-  border-top: 0;
+  border-block: calc(6rem / 16) solid transparent;
   border-radius: var(--radius-panel);
   background: rgba(17, 17, 17, 0.06);
+  background-clip: padding-box;
   color: var(--color-ink);
   font-family: var(--font-ui);
   font-size: var(--fs-label);
@@ -507,8 +508,13 @@
 
 /* Espace avant chaque groupe (sauf le premier) : bordure transparente, la bande ne la remplit pas */
 .tx-table tbody tr:not(:first-child).tx-group > th {
-  border-top: var(--gap-s) solid transparent;
-  background-clip: padding-box;
+  border-top-width: var(--gap-m);
+}
+
+/* Libellés des lignes alignés sur le texte des titres de groupe */
+.tx-table tbody th,
+.tx-table thead th:first-child {
+  padding-left: var(--gap-s);
 }
 
 .tx-y {
