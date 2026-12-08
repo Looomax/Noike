@@ -198,6 +198,10 @@ html.is-loading {
   color: color-mix(in srgb, var(--color-on-dark) calc(var(--t) * 100%), var(--color-ink));
 }
 
+.v4 .seul .big-text {
+  color: color-mix(in srgb, var(--color-on-dark-muted) calc(var(--t) * 100%), var(--color-ink));
+}
+
 .v4 .seul h2,
 .v4 .seul h3 {
   color: inherit;
