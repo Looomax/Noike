@@ -406,7 +406,13 @@
 
 .tx-plan > .btn {
   width: 100%;
+  height: auto;
+  min-height: 48px;
   margin-top: auto;
+  padding: 12px var(--gap-m);
+  line-height: 1.25;
+  text-align: center;
+  white-space: normal;
 }
 
 .tx-plan .btn--outline {
