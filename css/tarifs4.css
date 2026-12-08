@@ -586,8 +586,13 @@
 
 .tx-row__label {
   margin: 0 0 4px var(--gap-m);
-  color: var(--color-text-muted);
-  font-size: var(--fs-body-s);
+  /* Style « Comp/Input » de Figma : Instrument Sans SemiBold 12 px, interligne 1,2 */
+  color: var(--color-text);
+  font-family: var(--font-text);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  line-height: 1.2;
+  letter-spacing: 0;
 }
 
 .tx-row__vals {
