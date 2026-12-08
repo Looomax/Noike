@@ -199,7 +199,7 @@ html.is-loading {
 }
 
 .v4 .seul .big-text {
-  color: color-mix(in srgb, var(--color-grey-800) calc(var(--t) * 100%), var(--color-ink));
+  color: color-mix(in srgb, color-mix(in srgb, var(--color-on-dark) 8%, transparent) calc(var(--t) * 100%), var(--color-ink));   /* sur le noir : blanc à 8 %, comme les liserés */
 }
 
 .v4 .seul h2,
