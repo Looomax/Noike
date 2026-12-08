@@ -471,8 +471,9 @@
   display: none;
 }
 
+/* L'espace au-dessus est un padding (et non une marge) pour qu'il fasse partie de la hauteur animée */
 .tx-cmp {
-  margin-top: var(--gap-l);
+  padding-top: var(--gap-l);
 }
 
 .tx-cmp__scroll:focus-visible {
