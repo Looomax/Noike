@@ -286,3 +286,8 @@ html.is-loading {
     padding-top: var(--gap-l);
   }
 }
+
+/* Le bloc titre + petit texte d'une étape garde la largeur d'avant (pas de max-width) */
+.v4 .seul__step .split__head {
+  max-width: none;
+}
