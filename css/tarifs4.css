@@ -423,17 +423,18 @@
     0 8px 18px -12px rgba(17, 17, 17, 0.35);
 }
 
-/* Survol : fond sombre et texte blanc (sans cette règle, le texte devenait blanc sur le fond blanc de la carte) */
+/* Survol : léger voile en transparence, le texte reste lisible */
 @media (hover: hover) {
   .tx-plan .btn--outline:hover {
-    border-color: var(--color-ink);
-    background: var(--color-ink);
-    color: var(--color-white);
+    border-color: rgba(255, 255, 255, 0.85);
+    background:
+      linear-gradient(rgba(17, 17, 17, 0.07), rgba(17, 17, 17, 0.07)),
+      linear-gradient(160deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.45));
+    color: var(--color-ink);
   }
 
-  /* Bouton blanc de la carte sombre : un gris clair visible au survol */
   .tx-plan .btn--light:hover {
-    background: #e6e6e6;
+    background: rgba(255, 255, 255, 0.82);
     color: var(--color-ink);
   }
 }
