@@ -164,3 +164,8 @@
 .voile .hero__actions {
   animation: none;
 }
+
+/* V4 : espace entre sections doublé (320 px dès 1440 px de large, 144 px au minimum) */
+.v4 {
+  --section-gap: clamp(9rem, 22.24vw, calc(320rem / 16));
+}
