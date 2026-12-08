@@ -173,7 +173,6 @@
 /* V4 : l'icône « i » du comparatif se pose juste à droite du dernier mot du titre, même quand il passe sur deux lignes */
 .v4 .tiprow {
   display: block;
-  text-wrap: balance;
 }
 
 .v4 .tiprow .display {
@@ -183,7 +182,20 @@
 .v4 .tiprow .tip {
   display: inline-block;
   vertical-align: middle;
+  position: relative;
+  top: -0.1em;
   margin-left: var(--gap-s);
+}
+
+/* Icône 20 % plus petite (28 px → 22,4 px) */
+.v4 .tiprow .tip__btn {
+  margin: calc((var(--control-height) - 22.4px) / -2);
+}
+
+.v4 .tiprow .tip__btn::before {
+  width: 22.4px;
+  height: 22.4px;
+  font-size: calc(11.2rem / 16);
 }
 
 /* V4 : le comparatif fait partie de la section Tarifs, il la suit de près */
