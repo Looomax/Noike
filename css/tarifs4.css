@@ -423,6 +423,21 @@
     0 8px 18px -12px rgba(17, 17, 17, 0.35);
 }
 
+/* Survol : fond sombre et texte blanc (sans cette règle, le texte devenait blanc sur le fond blanc de la carte) */
+@media (hover: hover) {
+  .tx-plan .btn--outline:hover {
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-white);
+  }
+
+  /* Bouton blanc de la carte sombre : un gris clair visible au survol */
+  .tx-plan .btn--light:hover {
+    background: #e6e6e6;
+    color: var(--color-ink);
+  }
+}
+
 /* Écran large : les textes d'intro ont la même hauteur, et la carte sombre dépasse en haut */
 @media (min-width: 62.0625rem) {
   .tx-plans .tx-plan__who {
