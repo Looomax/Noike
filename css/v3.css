@@ -190,8 +190,8 @@ html.is-loading {
 /* V4 : « Vous démarrez seul » : pleine hauteur, fond blanc, les 3 étapes apparaissent une à une au scroll */
 .v4 .seul {
   --p: 1;
-  --t: clamp(0, calc(var(--p) / 0.2), 1);   /* le fond passe du blanc au noir pendant le premier cinquième du scroll */
-  background: color-mix(in srgb, var(--color-ink) calc(var(--t) * 100%), var(--color-white));
+  --t: 1;   /* 0 = blanc, 1 = noir : le script le fait monter pendant que la section entre à l'écran */
+  background: color-mix(in srgb, var(--color-ink) calc(var(--t) * 100%), transparent);
   color: color-mix(in srgb, var(--color-on-dark) calc(var(--t) * 100%), var(--color-ink));
 }
 
