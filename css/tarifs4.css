@@ -497,13 +497,13 @@
   color: var(--color-ink);
   font-size: var(--fs-body);
   font-weight: var(--fw-semibold);
-  text-align: center;
+  text-align: left;
 }
 
 /* Titres de groupe : étiquettes du branding sur une bande */
 .tx-band {
   margin-top: var(--gap-l);
-  padding: calc(14rem / 16) var(--gap-s);
+  padding: calc(14rem / 16) var(--gap-m);
   border-radius: var(--radius-panel);
   background: rgba(17, 17, 17, 0.06);
   color: var(--color-ink);
@@ -521,7 +521,7 @@
 }
 
 .tx-row__label {
-  margin: 0 0 6px var(--gap-s);
+  margin: 0 0 4px var(--gap-m);
   color: var(--color-text-muted);
   font-size: var(--fs-body-s);
 }
@@ -536,19 +536,16 @@
 
 .tx-cell {
   display: block;
-  text-align: center;
+  color: var(--color-ink);
+  font-size: var(--fs-body);
   line-height: 1.4;
+  text-align: left;
 }
 
-/* La colonne de la formule mise en avant est légèrement teintée, comme sa carte */
-.tx-cell:nth-child(3) {
-  border-radius: 8px;
-  background: rgba(17, 17, 17, 0.05);
-}
-
+/* Même retrait à gauche que le texte des cartes : noms, valeurs et libellés tombent sur la même ligne verticale */
 .tx-cell,
 .tx-heads__cell {
-  padding-inline: 4px;
+  padding-inline: var(--gap-m);
 }
 
 .tx-y {
@@ -586,8 +583,21 @@
     min-width: calc(440rem / 16);
   }
 
-  .tx-row__vals {
-    font-size: var(--fs-small);
+  .tx-cell,
+  .tx-heads__cell {
+    padding-inline: var(--gap-xs);
+  }
+
+  .tx-row__label {
+    margin-left: var(--gap-xs);
+  }
+
+  .tx-band {
+    padding-inline: var(--gap-xs);
+  }
+
+  .tx-cell {
+    font-size: var(--fs-body-s);
   }
 }
 
