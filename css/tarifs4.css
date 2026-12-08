@@ -89,9 +89,13 @@
 }
 
 .tx-intro {
-  max-width: 64ch;
-  margin-top: var(--gap-l);
-  color: var(--color-text-muted);
+  display: none;
+  margin-top: var(--gap-s);
+}
+
+/* Le texte du Profil à l'unité s'affiche sous « Chaque formule inclut… », seulement sur cet onglet */
+.tarifs4:has(#tx-t-unit[aria-selected="true"]) .tx-intro {
+  display: block;
 }
 
 .tx-note {
