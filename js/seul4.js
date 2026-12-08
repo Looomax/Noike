@@ -8,8 +8,8 @@
   let locked = false;
   const set = (p) => section.style.setProperty("--p", p.toFixed(4));
 
-  /* --t (0 = fond clair, 1 = fond noir) glisse de l'un à l'autre en 0,4 s (comme la navbar, qui bascule au même moment), sans suivre le scroll */
-  const DUREE = 400;
+  /* --t (0 = fond clair, 1 = fond noir) glisse de l'un à l'autre en 0,6 s, sans suivre le scroll */
+  const DUREE = 600;
   let tNow = 0;
   let tCible = 0;
   let anim = 0;

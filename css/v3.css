@@ -242,19 +242,15 @@ html.is-loading {
   padding-block: calc(var(--gap-3xl) + 56px) var(--gap-3xl);   /* 56 px : le menu fixe en haut */
 }
 
-/* Image de lumière en haut à droite du fond noir : elle apparaît avec le noir (--t) */
-.v4 .seul__sticky {
-  position: relative;
-}
-
-.v4 .seul__sticky::before {
+/* Image de lumière du fond noir : un calque fixe, derrière tout, qui fait aussi le fond noir lui-même (noir + image) et apparaît avec --t : il reste donc toujours parfaitement synchrone avec le fond de la page */
+.v4 .seul::before {
   content: "";
-  position: fixed;   /* l'image reste fixe dans l'écran, elle ne suit pas le scroll */
+  position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  opacity: clamp(0, calc((var(--t) - 0.97) * 33), 1);   /* l'image n'apparaît que quand le fond est presque noir */
-  background: url("../assets/img/light-background.jpg") top right -200px / 100% auto no-repeat;
+  opacity: var(--t);
+  background: var(--color-primary-500) url("../assets/img/light-background.jpg") top right -200px / 100% auto no-repeat;
 }
 
 .v4 .seul__grid {
