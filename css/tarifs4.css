@@ -472,7 +472,7 @@
   vertical-align: middle;
 }
 
-.tx-table tbody th {
+.tx-table tbody tr:not(.tx-group) th {
   color: var(--color-ink);
   font-weight: 500;
   text-align: left;
@@ -490,12 +490,23 @@
 }
 
 .tx-group th {
-  padding-top: var(--gap-m);
-  color: var(--color-text-muted);
+  padding: calc(14rem / 16) var(--gap-s);
+  border-top: 0;
+  border-radius: var(--radius-panel);
+  background: rgba(17, 17, 17, 0.06);
+  color: var(--color-ink);
   font-family: var(--font-ui);
-  font-size: var(--fs-small);
+  font-size: var(--fs-label);
   font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-label);
   text-align: left;
+  text-transform: uppercase;
+}
+
+/* Espace avant chaque groupe (sauf le premier) : bordure transparente, la bande ne la remplit pas */
+.tx-table tbody tr:not(:first-child).tx-group > th {
+  border-top: var(--gap-s) solid transparent;
+  background-clip: padding-box;
 }
 
 .tx-y {
