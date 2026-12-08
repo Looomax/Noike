@@ -89,6 +89,21 @@
 }
 
 
+.tx-intro {
+  margin-bottom: var(--gap-m);
+  color: var(--color-text-muted);
+  line-height: 1.55;
+}
+
+/* Écran large : le texte remonte dans l'espace libre à droite des onglets, juste sous le paragraphe d'intro de Tarifs, dans la même colonne */
+@media (min-width: 53.75rem) {
+  .tx-intro {
+    width: calc((100% - var(--gap-xl)) * 5 / 12);
+    margin-top: -5.5rem;
+    margin-left: calc((100% - var(--gap-xl)) * 7 / 12 + var(--gap-xl));
+  }
+}
+
 .tx-note {
   margin-top: var(--gap-m);
   color: var(--color-text-muted);
