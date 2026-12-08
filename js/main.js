@@ -153,9 +153,16 @@
   /* Menu : classe hero-out sur <body> quand on est sorti du hero « Levez le voile » (utilisée par la V3, ignorée ailleurs) */
   const heroEl = document.querySelector("[data-voile]");
   const headerEl = document.querySelector(".site-header");
+  const seulEl = document.querySelector("[data-seul]");
   if (heroEl && headerEl) {
     const checkHero = () => {
-      document.body.classList.toggle("hero-out", heroEl.getBoundingClientRect().bottom <= headerEl.offsetHeight);
+      /* Sur le fond noir de « Vous démarrez seul » (V4), la navbar reprend l'état du haut du site : on retire hero-out */
+      let onBlack = false;
+      if (seulEl && !reduceMotion) {
+        const r = seulEl.getBoundingClientRect();
+        onBlack = r.top <= innerHeight * 0.6 && r.bottom >= innerHeight * 0.4;
+      }
+      document.body.classList.toggle("hero-out", heroEl.getBoundingClientRect().bottom <= headerEl.offsetHeight && !onBlack);
     };
     window.addEventListener("scroll", checkHero, { passive: true });
     window.addEventListener("resize", checkHero);
