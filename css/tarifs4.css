@@ -423,6 +423,11 @@
     0 8px 18px -12px rgba(17, 17, 17, 0.35);
 }
 
+/* Sur la carte sombre, le verre est plus blanc pour que le bouton ait la même allure que les autres */
+.tx-plan--pro .btn--outline {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.86));
+}
+
 /* Survol : léger voile en transparence, le texte reste lisible */
 @media (hover: hover) {
   .tx-plan .btn--outline:hover {
@@ -433,9 +438,10 @@
     color: var(--color-ink);
   }
 
-  .tx-plan .btn--light:hover {
-    background: rgba(255, 255, 255, 0.82);
-    color: var(--color-ink);
+  .tx-plan--pro .btn--outline:hover {
+    background:
+      linear-gradient(rgba(17, 17, 17, 0.07), rgba(17, 17, 17, 0.07)),
+      linear-gradient(160deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.86));
   }
 }
 
