@@ -90,7 +90,7 @@
 
 .tx-intro {
   max-width: 64ch;
-  margin-bottom: var(--gap-m);
+  margin-top: var(--gap-l);
   color: var(--color-text-muted);
 }
 
@@ -414,31 +414,6 @@
 @media (min-width: 62.0625rem) {
   .tx-plans .tx-plan__who {
     min-height: 5.6em;
-  }
-
-  /* Profil à l'unité : le texte d'intro occupe la 1re colonne, les 3 offres les colonnes suivantes (mêmes largeurs que les formules) */
-  #tx-p-unit:not([hidden]) {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    column-gap: var(--tx-gap);
-    align-items: start;
-  }
-
-  #tx-p-unit .tx-intro {
-    grid-column: 1;
-    grid-row: 1;
-    max-width: none;
-    margin: 0;
-    padding-top: calc(var(--gap-s) + 32rem / 16);
-  }
-
-  #tx-p-unit .tx-units {
-    grid-column: 2 / -1;
-    grid-row: 1;
-  }
-
-  #tx-p-unit .tx-box {
-    grid-column: 1 / -1;
   }
 
   /* La carte sombre dépasse en haut ; son contenu est redescendu d'autant pour rester aligné avec les autres */
