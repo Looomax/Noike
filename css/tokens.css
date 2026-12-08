@@ -117,6 +117,7 @@
   /* Mouvement */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --fs-big: clamp(calc(56rem / 16), 6.5vw, calc(96rem / 16));   /* très gros chiffres (étapes) */
   --fs-display: clamp(calc(30rem / 16), 3.2vw, calc(46rem / 16));
   --fs-statement: clamp(calc(26rem / 16), 2.9vw, calc(42rem / 16));
   --fs-h2-sub: clamp(calc(24rem / 16), 2.2vw, calc(32rem / 16));

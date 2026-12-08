@@ -175,28 +175,84 @@
   margin-top: var(--gap-3xl);
 }
 
-/* V4 : « Vous démarrez seul » n'a pas de paragraphe central : le titre occupe les deux premières colonnes, la liste reste à droite */
-@media (min-width: 53.8125rem) {
-  .v4 .seul .split__head {
-    grid-column: 1 / 3;
-    max-width: none;
-  }
-}
-
-/* V4 : « Vous démarrez seul » dans une carte de verre, même habillage que les blocs des fonctionnalités */
-.v4 .seul__card {
-  padding: calc(40rem / 16);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  border-radius: calc(24rem / 16);
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.4));
-  -webkit-backdrop-filter: blur(22px) saturate(1.3);
-  backdrop-filter: blur(22px) saturate(1.3);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 24px 48px -24px rgba(17, 17, 17, 0.18);
-}
-
 /* V4 : pas de défilement doux tant que la page se charge (voir le script en tête de page) */
 html.is-loading {
   scroll-behavior: auto;
+}
+
+/* Très gros texte (chiffres des étapes) */
+.big-text {
+  font-size: var(--fs-big);
+  font-weight: var(--fw-semibold);
+  line-height: 1;
+}
+
+/* V4 : « Vous démarrez seul » : pleine hauteur, fond blanc, les 3 étapes apparaissent une à une au scroll */
+.v4 .seul {
+  --p: 1;
+  background: var(--color-white);
+}
+
+.v4 .seul__sticky {
+  display: grid;
+  align-items: stretch;
+  min-height: 100svh;
+  padding-block: calc(var(--gap-3xl) + 56px) var(--gap-3xl);   /* 56 px : le menu fixe en haut */
+}
+
+.v4 .seul__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--gap-xl);
+}
+
+.v4 .seul__head {
+  display: grid;
+  align-content: space-between;
+  gap: var(--gap-l);
+}
+
+.v4 .seul__steps {
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.v4 .seul__step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  align-items: center;
+  gap: var(--gap-l);
+  padding-block: var(--gap-l);
+  border-top: 1px solid var(--color-border);
+}
+
+.v4 .seul__txt {
+  font-size: var(--fs-h2-sub);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+}
+
+@media (min-width: 53.8125rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference) {
+  .v4 .seul {
+    height: calc(100svh + 200vh);
+  }
+
+  .v4 .seul__sticky {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+}
+
+@media (max-width: 53.75rem) {
+  .v4 .seul__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .v4 .seul__steps {
+    grid-template-rows: none;
+  }
 }

@@ -18,13 +18,13 @@
   </script>
   <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/suse-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/tokens.css?v=202612011609">
+  <link rel="stylesheet" href="css/tokens.css?v=202612081800">
   <link rel="stylesheet" href="css/base.css?v=202612011609">
   <link rel="stylesheet" href="css/components.css?v=202612011609">
   <link rel="stylesheet" href="css/sections.css?v=202612011609">
   <link rel="stylesheet" href="css/guide.css?v=202612011609">
   <link rel="stylesheet" href="css/page.css?v=202612011609">
-  <link rel="stylesheet" href="css/v3.css?v=202612081700">
+  <link rel="stylesheet" href="css/v3.css?v=202612081900">
   <link rel="stylesheet" href="css/tarifs4.css?v=60">
 </head>
 <body class="v3 v4">
@@ -243,21 +243,18 @@
     </div>
   </section>
   <!-- Nouveau : Vous démarrez seul (autonomie) -->
-  <section class="decrit3 seul" aria-labelledby="t-seul">
-    <div class="container">
-      <div class="seul__card split">
-        <div class="split__head">
+  <section class="decrit3 seul" data-seul aria-labelledby="t-seul">
+    <div class="seul__sticky">
+      <div class="container seul__grid">
+        <div class="seul__head">
           <h2 class="split__title" id="t-seul">Vous démarrez seul, dès aujourd’hui.</h2>
           <p class="split__note">Une question en chemin ? Le centre d’aide vous guide à chaque étape.</p>
         </div>
-        <div class="split__body">
-          <ul class="statements">
-            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#seencheck24"/></svg>1. Créez votre compte, sans carte bancaire.</li>
-            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#seencheck24"/></svg>2. Envoyez un lien à votre candidat.</li>
-            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#seencheck24"/></svg>3. Lisez son profil et vos questions d’entretien, sans formation.</li>
-          </ul>
-        </div>
-      
+        <ol class="seul__steps">
+          <li class="seul__step rv" style="--s:.05;--d:.25"><span class="big-text" aria-hidden="true">1</span><span class="seul__txt">Créez votre compte, sans carte bancaire.</span></li>
+          <li class="seul__step rv" style="--s:.32;--d:.25"><span class="big-text" aria-hidden="true">2</span><span class="seul__txt">Envoyez un lien à votre candidat.</span></li>
+          <li class="seul__step rv" style="--s:.59;--d:.25"><span class="big-text" aria-hidden="true">3</span><span class="seul__txt">Lisez son profil et vos questions d’entretien, sans formation.</span></li>
+        </ol>
       </div>
     </div>
   </section>
@@ -850,6 +847,7 @@
 <script src="js/guide.js?v=202612011609" defer></script>
 <script src="js/page.js?v=202612011609" defer></script>
 <script src="js/tarifs4.js?v=7" defer></script>
+<script src="js/seul4.js?v=1" defer></script>
 <script src="js/glass.js?v=202612011609" defer></script>
 </body>
 </html>
