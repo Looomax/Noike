@@ -318,14 +318,7 @@
 .tx-qico {
   width: 26px;
   height: 26px;
-  margin-left: -2.4px;
   color: var(--color-ink);
-}
-
-.tx-qico--l {
-  width: 34px;
-  height: 34px;
-  margin: -5.3px 0 -2.7px -1.3px;
 }
 
 .tx-plan--pro .tx-qico {
