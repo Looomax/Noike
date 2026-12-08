@@ -195,8 +195,7 @@
 }
 
 .tx-plan--pro .tx-plan__who,
-.tx-plan--pro .tx-price__per,
-.tx-plan--pro .tx-quota__rec {
+.tx-plan--pro .tx-price__per {
   color: var(--color-on-dark-muted);
 }
 
@@ -294,12 +293,14 @@
   width: var(--wa);
 }
 
-.tx-quota__main {
-  line-height: 1.3;
+.tx-quota__main,
+.tx-quota__rec {
+  font-size: var(--fs-body-s);
+  line-height: 1.4;
 }
 
 .tx-quota__main b {
-  font-weight: var(--fw-semibold);
+  font-weight: inherit;
 }
 
 .tx-quota__row {
@@ -332,11 +333,6 @@
 
 .tx-plan--pro .tx-qico {
   color: var(--color-on-dark);
-}
-
-.tx-quota__rec {
-  color: var(--color-text-muted);
-  font-size: var(--fs-body-s);
 }
 
 .tx-old {
