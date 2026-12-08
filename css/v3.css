@@ -169,3 +169,8 @@
 .v4 {
   --section-gap: clamp(9rem, 18vw, calc(320rem / 16));
 }
+
+/* V4 : le comparatif fait partie de la section Tarifs, il la suit de près */
+.v4 .tarifs4 + .compare-section {
+  margin-top: var(--gap-3xl);
+}
