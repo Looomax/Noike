@@ -190,7 +190,7 @@ html.is-loading {
 /* V4 : « Vous démarrez seul » : pleine hauteur, fond blanc, les 3 étapes apparaissent une à une au scroll */
 .v4 {
   --t: 0;   /* 0 = fond clair, 1 = fond noir : le script le fait varier quand « Vous démarrez seul » entre et sort de l'écran */
-  background: color-mix(in srgb, var(--color-ink-soft) calc(var(--t) * 100%), var(--color-bg));
+  background: color-mix(in srgb, var(--color-grey-1000) calc(var(--t) * 100%), var(--color-bg));
 }
 
 .v4 .seul {
