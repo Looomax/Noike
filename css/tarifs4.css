@@ -321,6 +321,12 @@
   color: var(--color-ink);
 }
 
+.tx-qico--l {
+  width: 34px;
+  height: 34px;
+  margin: -4px 0 -4px -4px;
+}
+
 .tx-plan--pro .tx-qico {
   color: var(--color-on-dark);
 }
