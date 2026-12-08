@@ -322,11 +322,10 @@
   color: var(--color-ink);
 }
 
-/* icône profils : même taille et même marge que l'icône recruteur */
 .tx-qico--l {
-  width: 26px;
-  height: 26px;
-  margin: 0 0 0 -2.4px;
+  width: 34px;
+  height: 34px;
+  margin: -5.3px 0 -2.7px -1.3px;
 }
 
 .tx-plan--pro .tx-qico {
