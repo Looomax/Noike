@@ -22,7 +22,7 @@
     cancelAnimationFrame(anim);
     const pas = (now) => {
       const k = Math.min(1, (now - debut) / DUREE);
-      tNow = depart + (cible - depart) * (k * (2 - k));
+      tNow = depart + (cible - depart) * (k * k * (3 - 2 * k));   /* courbe douce : démarre et finit en douceur */
       setT(tNow);
       if (k < 1) anim = requestAnimationFrame(pas);
     };
