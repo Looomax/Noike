@@ -492,9 +492,7 @@
   padding: calc(10rem / 16) 0;
   border: 1px solid rgba(255, 255, 255, 0.7);
   border-radius: 12px;
-  background: rgba(247, 247, 247, 0.92);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
+  background: var(--color-bg);   /* plein (sans flou) : rien ne passe au travers et rien ne « pop » pendant l'animation */
   box-shadow: 0 8px 20px -14px rgba(17, 17, 17, 0.3);
 }
 

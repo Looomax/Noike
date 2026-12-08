@@ -82,18 +82,18 @@
         cmp.hidden = false;
         const height = cmp.scrollHeight;
         const pad = getComputedStyle(cmp).paddingTop;
-        cmp.style.overflow = "hidden";
+        cmp.style.overflow = "clip";
         cmp.animate(
           [
-            { height: "0px", paddingTop: "0px", opacity: 0, transform: "translateY(-8px)" },
-            { height: height + "px", paddingTop: pad, opacity: 1, transform: "none" },
+            { height: "0px", paddingTop: "0px", opacity: 0 },
+            { height: height + "px", paddingTop: pad, opacity: 1 },
           ],
           { duration: 520, easing: EASE }
         ).finished.then(() => (cmp.style.overflow = ""), () => {});
       } else {
         const height = cmp.offsetHeight;
         const pad = getComputedStyle(cmp).paddingTop;
-        cmp.style.overflow = "hidden";
+        cmp.style.overflow = "clip";
         cmp.animate(
           [{ height: height + "px", paddingTop: pad, opacity: 1 }, { height: "0px", paddingTop: "0px", opacity: 0 }],
           { duration: 380, easing: "cubic-bezier(0.65, 0, 0.35, 1)" }
