@@ -7,6 +7,8 @@
   const tabs = [...root.querySelectorAll('[role="tab"]')];
   const panels = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
 
+  const periodGroup = root.querySelector(".tx-period");
+
   const select = (index, focus) => {
     tabs.forEach((tab, i) => {
       const on = i === index;
@@ -14,6 +16,8 @@
       tab.tabIndex = on ? 0 : -1;
       panels[i].hidden = !on;
     });
+    /* La bascule Mensuel / Annuel n'a pas de sens sur « Profil à l'unité » : on la masque */
+    if (periodGroup) periodGroup.hidden = panels[index].hasAttribute("data-no-period");
     if (focus) tabs[index].focus();
   };
 
