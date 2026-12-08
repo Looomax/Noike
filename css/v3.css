@@ -229,12 +229,6 @@ html.is-loading {
   border-top: 1px solid var(--color-border);
 }
 
-.v4 .seul__txt {
-  font-size: var(--fs-h2-sub);
-  font-weight: var(--fw-semibold);
-  line-height: var(--lh-tight);
-}
-
 @media (min-width: 53.8125rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference) {
   .v4 .seul {
     height: calc(100svh + 200vh);
