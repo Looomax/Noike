@@ -290,11 +290,15 @@ html.is-loading {
 /* Petit texte sous le titre d'une étape : même colonne que le titre (largeur inchangée), taille body */
 .v4 .seul__step {
   align-content: center;
-  row-gap: var(--gap-xs);
+  row-gap: 0;
 }
 
 .v4 .seul__step .big-text {
   grid-row: 1 / span 2;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  height: 0;   /* le gros chiffre ne force pas la hauteur des rangées : sinon il écarte le titre et le texte */
 }
 
 .v4 .seul__step p {
