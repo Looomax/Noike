@@ -190,7 +190,14 @@ html.is-loading {
 /* V4 : « Vous démarrez seul » : pleine hauteur, fond blanc, les 3 étapes apparaissent une à une au scroll */
 .v4 .seul {
   --p: 1;
-  background: var(--color-white);
+  --t: clamp(0, calc(var(--p) / 0.2), 1);   /* le fond passe du blanc au noir pendant le premier cinquième du scroll */
+  background: color-mix(in srgb, var(--color-ink) calc(var(--t) * 100%), var(--color-white));
+  color: color-mix(in srgb, var(--color-on-dark) calc(var(--t) * 100%), var(--color-ink));
+}
+
+.v4 .seul h2,
+.v4 .seul h3 {
+  color: inherit;
 }
 
 .v4 .seul__sticky {
@@ -237,7 +244,7 @@ html.is-loading {
   align-items: center;
   gap: var(--gap-l);
   padding-block: var(--gap-l);
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
 }
 
 @media (min-width: 53.8125rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference) {
