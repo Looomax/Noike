@@ -159,3 +159,8 @@
   animation: focus-in 900ms var(--ease-out) both;
   animation-delay: calc(var(--n) * 120ms + 700ms);
 }
+
+/* Boutons du héros : ils apparaissent au scroll (.rv), pas à l'ouverture de la page */
+.voile .hero__actions {
+  animation: none;
+}
