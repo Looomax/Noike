@@ -266,7 +266,7 @@ html.is-loading {
   align-items: center;
   gap: var(--gap-l);
   padding-block: var(--gap-l);
-  border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  border-top: 1px solid color-mix(in srgb, currentColor 8%, transparent);
 }
 
 @media (min-width: 53.8125rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference) {
