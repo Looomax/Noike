@@ -10,6 +10,11 @@
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       document.documentElement.classList.add("js-anim");
     }
+    /* Pendant le chargement, pas de défilement doux : Safari glissait vers le bas en restaurant la position après un rechargement */
+    document.documentElement.classList.add("is-loading");
+    window.addEventListener("load", function () {
+      setTimeout(function () { document.documentElement.classList.remove("is-loading"); }, 300);
+    });
   </script>
   <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/suse-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -19,7 +24,7 @@
   <link rel="stylesheet" href="css/sections.css?v=202612011609">
   <link rel="stylesheet" href="css/guide.css?v=202612011609">
   <link rel="stylesheet" href="css/page.css?v=202612011609">
-  <link rel="stylesheet" href="css/v3.css?v=202612081600">
+  <link rel="stylesheet" href="css/v3.css?v=202612081700">
   <link rel="stylesheet" href="css/tarifs4.css?v=60">
 </head>
 <body class="v3 v4">

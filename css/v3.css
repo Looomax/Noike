@@ -195,3 +195,8 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
     0 24px 48px -24px rgba(17, 17, 17, 0.18);
 }
+
+/* V4 : pas de défilement doux tant que la page se charge (voir le script en tête de page) */
+html.is-loading {
+  scroll-behavior: auto;
+}
