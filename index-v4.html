@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="css/guide.css?v=202612011609">
   <link rel="stylesheet" href="css/page.css?v=202612011609">
   <link rel="stylesheet" href="css/v3.css?v=202612011609">
-  <link rel="stylesheet" href="css/tarifs4.css?v=9">
+  <link rel="stylesheet" href="css/tarifs4.css?v=11">
 </head>
 <body class="v3 v4">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -570,7 +570,6 @@
         <div class="tx-pills" role="tablist" aria-label="Grille tarifaire">
           <button class="tx-pill" role="tab" type="button" id="tx-t-form" aria-controls="tx-p-form" aria-selected="true">Formules</button>
           <button class="tx-pill" role="tab" type="button" id="tx-t-unit" aria-controls="tx-p-unit" aria-selected="false" tabindex="-1">Profil à l'unité</button>
-          <button class="tx-pill" role="tab" type="button" id="tx-t-comp" aria-controls="tx-p-comp" aria-selected="false" tabindex="-1">Comparatif</button>
         </div>
         <div class="tx-pills tx-period" role="group" aria-label="Période de facturation">
           <button class="tx-pill" type="button" data-period="m" aria-pressed="true">Mensuel</button>
@@ -669,6 +668,46 @@
         </article>
         </div>
         <p class="tx-note">Prix hors taxes. Profil supplémentaire à 10 € au-delà du quota, recruteur supplémentaire à 15 € par mois.</p>
+
+        <div class="tx-cmpbar">
+          <button class="btn btn--outline tx-cmpbtn" type="button" id="tx-cmp-btn" aria-expanded="true" aria-controls="tx-cmp">
+            <span class="tx-cmpbtn__label">Masquer le comparatif</span>
+            <svg class="tx-cmpbtn__chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+        <div class="tx-cmp" id="tx-cmp">
+          <div class="tx-cmp__scroll" tabindex="0" role="region" aria-label="Comparatif des formules (défilement horizontal)">
+            <div class="tx-cmp__grid" role="table" aria-label="Comparatif des formules">
+              <div class="tx-heads" role="row"><span class="tx-heads__cell" role="columnheader">Free</span><span class="tx-heads__cell" role="columnheader">Starter</span><span class="tx-heads__cell" role="columnheader">Pro</span><span class="tx-heads__cell" role="columnheader">Entreprise</span></div>
+          <p class="tx-band" role="presentation">Prix et volumes</p>
+          <div class="tx-row" role="row"><p class="tx-row__label" role="rowheader">Prix</p><div class="tx-row__vals" role="none"><span class="tx-cell" role="cell">0 €</span><span class="tx-cell" role="cell"><span data-p="m">39 € par mois</span><span data-p="a"><s class="tx-old">468 €</s> 390 € par an</span></span><span class="tx-cell" role="cell"><span data-p="m">149 € par mois</span><span data-p="a"><s class="tx-old">1 788 €</s> 1 490 € par an</span></span><span class="tx-cell" role="cell"><span data-p="m">249 € par mois</span><span data-p="a"><s class="tx-old">2 988 €</s> 2 490 € par an</span></span></div></div>
+          <div class="tx-row" role="row"><p class="tx-row__label" role="rowheader">Profils inclus</p><div class="tx-row__vals" role="none"><span class="tx-cell" role="cell">2, une fois</span><span class="tx-cell" role="cell"><span data-p="m">5 par mois</span><span data-p="a"><s class="tx-old">60</s> 70 par an</span></span><span class="tx-cell" role="cell"><span data-p="m">20 par mois</span><span data-p="a"><s class="tx-old">240</s> 300 par an</span></span><span class="tx-cell" role="cell"><span data-p="m">40 par mois</span><span data-p="a"><s class="tx-old">480</s> 600 par an</span></span></div></div>
+          <div class="tx-row" role="row"><p class="tx-row__label" role="rowheader">Prix par profil</p><div class="tx-row__vals" role="none"><span class="tx-cell" role="cell">Gratuit</span><span class="tx-cell" role="cell"><span data-p="m">environ 7,80 €</span><span data-p="a"><s class="tx-old">7,80 €</s> 5,57 €</span></span><span class="tx-cell" role="cell"><span data-p="m">environ 7,45 €</span><span data-p="a"><s class="tx-old">7,45 €</s> 4,97 €</span></span><span class="tx-cell" role="cell"><span data-p="m">environ 6,23 €</span><span data-p="a"><s class="tx-old">6,23 €</s> 4,15 €</span></span></div></div>
+          <div class="tx-row" role="row"><p class="tx-row__label" role="rowheader">Prix par profil supp.</p><div class="tx-row__vals" role="none"><span class="tx-cell" role="cell">10 €</span><span class="tx-cell" role="cell"><span data-p="m">8,82 €</span><span data-p="a"><s class="tx-old">8,82 €</s> 6,63 €</span></span><span class="tx-cell" role="cell"><span data-p="m">8,37 €</span><span data-p="a"><s class="tx-old">8,37 €</s> 5,81 €</span></span><span class="tx-cell" role="cell"><span data-p="m">7,01 €</span><span data-p="a"><s class="tx-old">7,01 €</s> 4,37 €</span></span></div></div>
+          <div class="tx-row" role="row"><p class="tx-row__label" role="rowheader">Recruteurs inclus</p><div class="tx-row__vals" role="none"><span class="tx-cell" role="cell">1</span><span class="tx-cell" role="cell">1</span><span class="tx-cell" role="cell">3</span><span class="tx-cell" role="cell">5</span></div></div>
+          <div class="tx-row" role="row"><p class="tx-row__label" role="rowheader">Report des profils non utilisés</p><div class="tx-row__vals" role="none"><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span></div></div>
+          <p class="tx-band" role="presentation">Connaître la personne</p>
+          <div class="tx-row" role="row"><p class="tx-row__label" role="rowheader">Profil complet et rapport d’analyse</p><div class="tx-row__vals" role="none"><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span></div></div>
+          <div class="tx-row" role="row"><p class="tx-row__label" role="rowheader">Grille d’entretien</p><div class="tx-row__vals" role="none"><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span></div></div>
+          <div class="tx-row" role="row"><p class="tx-row__label" role="rowheader">Carte partageable</p><div class="tx-row__vals" role="none"><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span></div></div>
+          <p class="tx-band" role="presentation">Suivre vos recrutements</p>
+          <div class="tx-row" role="row"><p class="tx-row__label" role="rowheader">Kanban et vivier</p><div class="tx-row__vals" role="none"><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span></div></div>
+          <div class="tx-row" role="row"><p class="tx-row__label" role="rowheader">Candidature directe</p><div class="tx-row__vals" role="none"><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span></div></div>
+          <p class="tx-band" role="presentation">Choisir et présenter</p>
+          <div class="tx-row" role="row"><p class="tx-row__label" role="rowheader">Profil cible et comparaisons</p><div class="tx-row__vals" role="none"><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span></div></div>
+          <div class="tx-row" role="row"><p class="tx-row__label" role="rowheader">Analyse du CV</p><div class="tx-row__vals" role="none"><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span></div></div>
+          <div class="tx-row" role="row"><p class="tx-row__label" role="rowheader">Rapport candidat–poste</p><div class="tx-row__vals" role="none"><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span></div></div>
+          <div class="tx-row" role="row"><p class="tx-row__label" role="rowheader">Espace client et synthèses</p><div class="tx-row__vals" role="none"><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span></div></div>
+          <p class="tx-band" role="presentation">Travailler à grande échelle</p>
+          <div class="tx-row" role="row"><p class="tx-row__label" role="rowheader">Marque blanche</p><div class="tx-row__vals" role="none"><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span></div></div>
+          <div class="tx-row" role="row"><p class="tx-row__label" role="rowheader">Exports</p><div class="tx-row__vals" role="none"><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span></div></div>
+          <div class="tx-row" role="row"><p class="tx-row__label" role="rowheader">Rôles fins</p><div class="tx-row__vals" role="none"><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span></div></div>
+          <div class="tx-row" role="row"><p class="tx-row__label" role="rowheader">Accompagnement au démarrage</p><div class="tx-row__vals" role="none"><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span></div></div>
+            </div>
+          </div>
+        </div>
+
       </div>
 
       <div class="tx-panel" role="tabpanel" id="tx-p-unit" aria-labelledby="tx-t-unit">
@@ -700,44 +739,6 @@
           </article>
         </div>
         <p class="tx-box">Quota épuisé ? Le candidat passe quand même ses tests et reçoit toujours son profil. Vous pouvez débloquer le profil complet pour 10 € ou passez à la formule supérieure.</p>
-      </div>
-
-      <div class="tx-panel" role="tabpanel" id="tx-p-comp" aria-labelledby="tx-t-comp">
-        <div class="tx-scroll" tabindex="0" role="region" aria-label="Comparatif des formules (défilement horizontal)">
-<table class="tx-table">
-<thead><tr><th scope="col"><span class="tx-n" data-p="m">Prix mensuels</span><span class="tx-n" data-p="a">Prix annuels</span></th><th scope="col">Free</th><th scope="col">Starter</th><th scope="col">Pro</th><th scope="col">Entreprise</th></tr></thead>
-<tbody>
-<tr class="tx-group"><th colspan="5" scope="colgroup">Prix et volumes</th></tr>
-<tr><th scope="row">Prix</th><td><span data-p="m">0 €</span><span data-p="a">0 €</span></td><td><span data-p="m">39 € par mois</span><span data-p="a"><s class="tx-old">468 €</s> 390 € par an</span></td><td><span data-p="m">149 € par mois</span><span data-p="a"><s class="tx-old">1 788 €</s> 1 490 € par an</span></td><td><span data-p="m">249 € par mois</span><span data-p="a"><s class="tx-old">2 988 €</s> 2 490 € par an</span></td></tr>
-<tr><th scope="row">Profils inclus</th><td><span data-p="m">2, une fois</span><span data-p="a">2, une fois</span></td><td><span data-p="m">5 par mois</span><span data-p="a"><s class="tx-old">60</s> 70 par an</span></td><td><span data-p="m">20 par mois</span><span data-p="a"><s class="tx-old">240</s> 300 par an</span></td><td><span data-p="m">40 par mois</span><span data-p="a"><s class="tx-old">480</s> 600 par an</span></td></tr>
-<tr><th scope="row">Prix par profil</th><td><span data-p="m">Gratuit</span><span data-p="a">Gratuit</span></td><td><span data-p="m">environ 7,80 €</span><span data-p="a"><s class="tx-old">7,80 €</s> 5,57 €</span></td><td><span data-p="m">environ 7,45 €</span><span data-p="a"><s class="tx-old">7,45 €</s> 4,97 €</span></td><td><span data-p="m">environ 6,23 €</span><span data-p="a"><s class="tx-old">6,23 €</s> 4,15 €</span></td></tr>
-<tr><th scope="row">Prix par profil supp.</th><td><span data-p="m">10 €</span><span data-p="a">10 €</span></td><td><span data-p="m">8,82 €</span><span data-p="a"><s class="tx-old">8,82 €</s> 6,63 €</span></td><td><span data-p="m">8,37 €</span><span data-p="a"><s class="tx-old">8,37 €</s> 5,81 €</span></td><td><span data-p="m">7,01 €</span><span data-p="a"><s class="tx-old">7,01 €</s> 4,37 €</span></td></tr>
-<tr><th scope="row">Recruteurs inclus</th><td>1</td><td>1</td><td>3</td><td>5</td></tr>
-<tr><th scope="row">Report des profils non utilisés</th><td><span class="tx-n" aria-label="non inclus">—</span></td><td><span class="tx-y" aria-label="inclus">✓</span></td><td><span class="tx-y" aria-label="inclus">✓</span></td><td><span class="tx-y" aria-label="inclus">✓</span></td></tr>
-<tr class="tx-gap" aria-hidden="true"><td colspan="5"></td></tr>
-<tr class="tx-group"><th colspan="5" scope="colgroup">Connaître la personne</th></tr>
-<tr><th scope="row">Profil complet et rapport d’analyse</th><td><span class="tx-y" aria-label="inclus">✓</span></td><td><span class="tx-y" aria-label="inclus">✓</span></td><td><span class="tx-y" aria-label="inclus">✓</span></td><td><span class="tx-y" aria-label="inclus">✓</span></td></tr>
-<tr><th scope="row">Grille d’entretien</th><td><span class="tx-n" aria-label="non inclus">—</span></td><td><span class="tx-y" aria-label="inclus">✓</span></td><td><span class="tx-y" aria-label="inclus">✓</span></td><td><span class="tx-y" aria-label="inclus">✓</span></td></tr>
-<tr><th scope="row">Carte partageable</th><td><span class="tx-y" aria-label="inclus">✓</span></td><td><span class="tx-y" aria-label="inclus">✓</span></td><td><span class="tx-y" aria-label="inclus">✓</span></td><td><span class="tx-y" aria-label="inclus">✓</span></td></tr>
-<tr class="tx-gap" aria-hidden="true"><td colspan="5"></td></tr>
-<tr class="tx-group"><th colspan="5" scope="colgroup">Suivre vos recrutements</th></tr>
-<tr><th scope="row">Kanban et vivier</th><td><span class="tx-n" aria-label="non inclus">—</span></td><td><span class="tx-y" aria-label="inclus">✓</span></td><td><span class="tx-y" aria-label="inclus">✓</span></td><td><span class="tx-y" aria-label="inclus">✓</span></td></tr>
-<tr><th scope="row">Candidature directe</th><td><span class="tx-n" aria-label="non inclus">—</span></td><td><span class="tx-y" aria-label="inclus">✓</span></td><td><span class="tx-y" aria-label="inclus">✓</span></td><td><span class="tx-y" aria-label="inclus">✓</span></td></tr>
-<tr class="tx-gap" aria-hidden="true"><td colspan="5"></td></tr>
-<tr class="tx-group"><th colspan="5" scope="colgroup">Choisir et présenter</th></tr>
-<tr><th scope="row">Profil cible et comparaisons</th><td><span class="tx-n" aria-label="non inclus">—</span></td><td><span class="tx-n" aria-label="non inclus">—</span></td><td><span class="tx-y" aria-label="inclus">✓</span></td><td><span class="tx-y" aria-label="inclus">✓</span></td></tr>
-<tr><th scope="row">Analyse du CV</th><td><span class="tx-n" aria-label="non inclus">—</span></td><td><span class="tx-n" aria-label="non inclus">—</span></td><td><span class="tx-y" aria-label="inclus">✓</span></td><td><span class="tx-y" aria-label="inclus">✓</span></td></tr>
-<tr><th scope="row">Rapport candidat–poste</th><td><span class="tx-n" aria-label="non inclus">—</span></td><td><span class="tx-n" aria-label="non inclus">—</span></td><td><span class="tx-y" aria-label="inclus">✓</span></td><td><span class="tx-y" aria-label="inclus">✓</span></td></tr>
-<tr><th scope="row">Espace client et synthèses</th><td><span class="tx-n" aria-label="non inclus">—</span></td><td><span class="tx-n" aria-label="non inclus">—</span></td><td><span class="tx-y" aria-label="inclus">✓</span></td><td><span class="tx-y" aria-label="inclus">✓</span></td></tr>
-<tr class="tx-gap" aria-hidden="true"><td colspan="5"></td></tr>
-<tr class="tx-group"><th colspan="5" scope="colgroup">Travailler à grande échelle</th></tr>
-<tr><th scope="row">Marque blanche</th><td><span class="tx-n" aria-label="non inclus">—</span></td><td><span class="tx-n" aria-label="non inclus">—</span></td><td><span class="tx-n" aria-label="non inclus">—</span></td><td><span class="tx-y" aria-label="inclus">✓</span></td></tr>
-<tr><th scope="row">Exports</th><td><span class="tx-n" aria-label="non inclus">—</span></td><td><span class="tx-n" aria-label="non inclus">—</span></td><td><span class="tx-n" aria-label="non inclus">—</span></td><td><span class="tx-y" aria-label="inclus">✓</span></td></tr>
-<tr><th scope="row">Rôles fins</th><td><span class="tx-n" aria-label="non inclus">—</span></td><td><span class="tx-n" aria-label="non inclus">—</span></td><td><span class="tx-n" aria-label="non inclus">—</span></td><td><span class="tx-y" aria-label="inclus">✓</span></td></tr>
-<tr><th scope="row">Accompagnement au démarrage</th><td><span class="tx-n" aria-label="non inclus">—</span></td><td><span class="tx-n" aria-label="non inclus">—</span></td><td><span class="tx-n" aria-label="non inclus">—</span></td><td><span class="tx-y" aria-label="inclus">✓</span></td></tr>
-</tbody>
-</table>
-        </div>
       </div>
     </div>
   </section>
@@ -778,7 +779,7 @@
 <script src="js/main.js?v=202612011609" defer></script>
 <script src="js/guide.js?v=202612011609" defer></script>
 <script src="js/page.js?v=202612011609" defer></script>
-<script src="js/tarifs4.js?v=1" defer></script>
+<script src="js/tarifs4.js?v=2" defer></script>
 <script src="js/glass.js?v=202612011609" defer></script>
 </body>
 </html>

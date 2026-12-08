@@ -40,6 +40,20 @@
     });
   });
 
+  /* Bouton « Comparer les formules » : affiche ou masque le comparatif (affiché sans JavaScript) */
+  const cmp = document.getElementById("tx-cmp");
+  const cmpBtn = document.getElementById("tx-cmp-btn");
+  if (cmp && cmpBtn) {
+    const label = cmpBtn.querySelector(".tx-cmpbtn__label");
+    const setCmp = (open) => {
+      cmp.hidden = !open;
+      cmpBtn.setAttribute("aria-expanded", String(open));
+      label.textContent = open ? "Masquer le comparatif" : "Comparer les formules en détail";
+    };
+    cmpBtn.addEventListener("click", () => setCmp(cmp.hidden));
+    setCmp(false);
+  }
+
   root.classList.add("is-ready");
   select(0);
 })();
