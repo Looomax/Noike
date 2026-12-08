@@ -11,9 +11,11 @@
   const update = () => {
     ticking = false;
     if (locked) return;
-    /* Le fond passe au noir pendant que la section monte dans l'écran, avant qu'elle soit lue */
-    const top = section.getBoundingClientRect().top;
-    section.style.setProperty("--t", clamp((innerHeight * 0.9 - top) / (innerHeight * 0.6)).toFixed(4));
+    /* Le fond de tout le site passe au noir quand la section entre à l'écran, et revient au clair quand elle sort */
+    const rect = section.getBoundingClientRect();
+    const enter = clamp((innerHeight * 0.9 - rect.top) / (innerHeight * 0.6));
+    const leave = clamp((rect.bottom - innerHeight * 0.1) / (innerHeight * 0.6));
+    document.body.style.setProperty("--t", Math.min(enter, leave).toFixed(4));
     const travel = section.offsetHeight - sticky.offsetHeight;
     /* Petit écran : pas d'épinglage, tout est visible */
     if (travel <= 8) return set(1);
@@ -28,7 +30,7 @@
   };
 
   /* Au clavier, on n'attend pas le scroll : le focus affiche tout */
-  section.addEventListener("focusin", () => { locked = true; set(1); section.style.setProperty("--t", "1"); });
+  section.addEventListener("focusin", () => { locked = true; set(1); document.body.style.setProperty("--t", "1"); });
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
   update();
