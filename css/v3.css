@@ -203,21 +203,32 @@ html.is-loading {
 .v4 .seul__grid {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: var(--gap-xl);
-}
-
-.v4 .seul__head {
-  display: grid;
-  align-content: space-between;
-  gap: var(--gap-l);
-}
-
-.v4 .seul__steps {
-  display: grid;
   grid-template-rows: repeat(3, 1fr);
-  list-style: none;
-  margin: 0;
-  padding: 0;
+  column-gap: var(--gap-xl);
+}
+
+/* Le titre partage la première rangée avec l'étape 1 (alignés), la phrase du centre d'aide reste en bas */
+.v4 .seul__head,
+.v4 .seul__steps {
+  display: contents;
+}
+
+.v4 .seul__head .split__title {
+  grid-area: 1 / 1;
+  align-self: center;
+}
+
+.v4 .seul__head .split__note {
+  grid-area: 3 / 1;
+  align-self: end;
+}
+
+.v4 .seul__step {
+  grid-column: 2;
+}
+
+.v4 .seul__step:first-child {
+  border-top: 0;
 }
 
 .v4 .seul__step {
@@ -244,9 +255,20 @@ html.is-loading {
 @media (max-width: 53.75rem) {
   .v4 .seul__grid {
     grid-template-columns: 1fr;
+    grid-template-rows: none;
   }
 
-  .v4 .seul__steps {
-    grid-template-rows: none;
+  .v4 .seul__head .split__title,
+  .v4 .seul__head .split__note {
+    grid-area: auto;
+  }
+
+  .v4 .seul__step {
+    grid-column: 1;
+  }
+
+  .v4 .seul__head .split__note {
+    order: 4;
+    padding-top: var(--gap-l);
   }
 }
