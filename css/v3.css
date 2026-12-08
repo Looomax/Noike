@@ -165,7 +165,7 @@
   animation: none;
 }
 
-/* V4 : espace entre sections doublé (320 px dès 1440 px de large, 144 px au minimum) */
+/* V4 : espace entre sections doublé (18 % de la largeur, entre 144 px et 320 px) */
 .v4 {
-  --section-gap: clamp(9rem, 22.24vw, calc(320rem / 16));
+  --section-gap: clamp(9rem, 18vw, calc(320rem / 16));
 }
