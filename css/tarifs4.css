@@ -316,9 +316,15 @@
 }
 
 .tx-qico {
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
   color: var(--color-ink);
+}
+
+.tx-quota__col:first-child .tx-qico {
+  width: 34px;
+  height: 34px;
+  margin: -5px 0 -5px -4px;
 }
 
 .tx-plan--pro .tx-qico {
