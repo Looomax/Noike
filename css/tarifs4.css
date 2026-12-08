@@ -369,15 +369,6 @@
   font-weight: var(--fw-semibold);
 }
 
-.tx-list__all {
-  padding-left: 0 !important;
-  font-weight: var(--fw-semibold);
-}
-
-.tx-list__all::before {
-  display: none;
-}
-
 .tx-plan > .btn {
   width: 100%;
   margin-top: auto;
