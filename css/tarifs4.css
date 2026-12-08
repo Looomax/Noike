@@ -310,13 +310,7 @@
 }
 
 .tx-plan--pro .tx-quota__col {
-  border-color: rgba(255, 255, 255, 0.22);
-  background:
-    radial-gradient(90% 120% at 0% 0%, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0) 70%),
-    linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 10px 24px -14px rgba(0, 0, 0, 0.7);
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .tx-quota__col {
@@ -324,17 +318,10 @@
   align-content: start;
   gap: 8px;
   padding: calc(14rem / 16);
-  border: 1px solid rgba(255, 255, 255, 0.85);
   border-radius: 16px;
-  background:
-    radial-gradient(90% 120% at 0% 0%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 70%),
-    linear-gradient(160deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.22));
+  background: rgba(255, 255, 255, 0.35);
   -webkit-backdrop-filter: blur(14px) saturate(1.4);
   backdrop-filter: blur(14px) saturate(1.4);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    inset 0 -1px 0 rgba(17, 17, 17, 0.04),
-    0 10px 24px -14px rgba(17, 17, 17, 0.35);
 }
 
 .tx-qico {
