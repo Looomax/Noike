@@ -88,38 +88,6 @@
   margin-top: var(--gap-xl);
 }
 
-.tx-head-text {
-  position: relative;
-}
-
-/* Posé sous le paragraphe du dessus sans le faire bouger ni décaler la page */
-.tx-intro {
-  display: none;
-  position: absolute;
-  top: 100%;
-  left: 0;
-  margin-top: var(--gap-s);
-}
-
-/* Le texte du Profil à l'unité s'affiche sous « Chaque formule inclut… », seulement sur cet onglet */
-.tarifs4:has(#tx-t-unit[aria-selected="true"]) .tx-intro {
-  display: block;
-}
-
-/* De la place sous l'en-tête pour ce texte (le paragraphe du dessus ne bouge pas) */
-.tarifs4:has(#tx-t-unit[aria-selected="true"]) .dims2__head {
-  margin-bottom: calc(var(--gap-2xl) + 6rem);
-}
-
-@media (max-width: 53.75rem) {
-  .tx-intro {
-    position: static;
-  }
-
-  .tarifs4:has(#tx-t-unit[aria-selected="true"]) .dims2__head {
-    margin-bottom: var(--gap-2xl);
-  }
-}
 
 .tx-note {
   margin-top: var(--gap-m);
