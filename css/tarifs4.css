@@ -321,6 +321,12 @@
   color: var(--color-ink);
 }
 
+.tx-quota__col:first-child .tx-qico {
+  width: 30.3px;
+  height: 30.3px;
+  margin: -1px 0 -1px -1px;
+}
+
 .tx-plan--pro .tx-qico {
   color: var(--color-on-dark);
 }
