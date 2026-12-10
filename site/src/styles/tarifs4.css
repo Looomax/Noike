@@ -1,0 +1,675 @@
+/* V4 — section Tarifs refaite d'après la page test du client (css limité à .tarifs4).
+   Style Noike : cartes en verre sur gris chauds, carte « Le plus choisi » sombre, jauges lumineuses. */
+
+.tarifs4 {
+  --tx-gap: var(--gap-m);
+}
+
+/* ---------- Période : seul le mode choisi est visible (mensuel par défaut, sans JavaScript aussi) ---------- */
+.tarifs4:not([data-period="a"]) [data-p="a"],
+.tarifs4[data-period="a"] [data-p="m"] {
+  display: none !important;
+}
+
+/* ---------- Barre : onglets + mensuel/annuel (affichée seulement si le JavaScript tourne) ---------- */
+.tx-bar {
+  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-s);
+  margin-bottom: var(--gap-m);
+}
+
+.tarifs4.is-ready .tx-bar {
+  display: flex;
+}
+
+.tx-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: var(--radius-pill);
+  background: rgba(17, 17, 17, 0.06);
+  box-shadow: inset 0 1px 2px rgba(17, 17, 17, 0.08);
+}
+
+.tx-pills[hidden] {
+  display: none;
+}
+
+.tx-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: calc(44rem / 16);
+  padding: 0 calc(18rem / 16);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-family: var(--font-ui);
+  font-size: var(--fs-button);
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+  transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
+}
+
+.tx-pill:hover {
+  color: var(--color-ink);
+}
+
+.tx-pill[aria-selected="true"],
+.tx-pill[aria-pressed="true"] {
+  background: var(--color-white);
+  color: var(--color-ink);
+  box-shadow: 0 2px 8px rgba(17, 17, 17, 0.1);
+}
+
+.tx-pill:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.tx-pill__note {
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(17, 17, 17, 0.08);
+  color: var(--color-ink);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+}
+
+/* ---------- Panneaux ---------- */
+.tx-panel[hidden] {
+  display: none;
+}
+
+.tarifs4:not(.is-ready) .tx-panel + .tx-panel {
+  margin-top: var(--gap-xl);
+}
+
+
+.tx-intro {
+  margin-bottom: var(--gap-m);
+  color: var(--color-text-muted);
+  line-height: 1.55;
+}
+
+/* Écran large : le texte remonte dans l'espace libre à droite des onglets, juste sous le paragraphe d'intro de Tarifs, dans la même colonne */
+@media (min-width: 53.75rem) {
+  .tx-intro {
+    width: calc((100% - var(--gap-xl)) * 5 / 12);
+    margin-top: -5.5rem;
+    margin-left: calc((100% - var(--gap-xl)) * 7 / 12 + var(--gap-xl));
+  }
+}
+
+.tx-note {
+  margin-top: var(--gap-m);
+  color: var(--color-text-muted);
+  font-size: var(--fs-body-s);
+}
+
+/* Encadré « Quota épuisé » : sans fond, texte aligné sur le bord du contenu */
+.tx-box {
+  margin-top: var(--gap-m);
+  color: var(--color-ink);
+}
+
+/* ---------- Cartes ---------- */
+.tx-plans,
+.tx-units {
+  display: grid;
+  gap: var(--tx-gap);
+  align-items: stretch;
+  padding-top: var(--gap-s);
+}
+
+.tx-plans {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.tx-units {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.tx-plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: calc(12rem / 16);
+  padding: calc(32rem / 16) var(--gap-m) var(--gap-m);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 20px;
+  background:
+    radial-gradient(90% 55% at 15% 30%, rgba(150, 150, 146, 0.42), rgba(150, 150, 146, 0) 75%),
+    radial-gradient(80% 50% at 100% 100%, rgba(196, 184, 168, 0.55), rgba(196, 184, 168, 0) 75%),
+    radial-gradient(70% 45% at 0% 100%, rgba(110, 112, 106, 0.4), rgba(110, 112, 106, 0) 75%),
+    radial-gradient(60% 40% at 85% 20%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 75%),
+    linear-gradient(180deg, rgba(236, 236, 234, 0.7), rgba(222, 220, 216, 0.55));
+  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+  backdrop-filter: blur(22px) saturate(1.3);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 24px 48px -24px rgba(17, 17, 17, 0.35);
+  color: var(--color-ink);
+}
+
+.tx-plans .tx-plan:nth-child(2) {
+  background:
+    radial-gradient(90% 55% at 85% 35%, rgba(150, 150, 146, 0.42), rgba(150, 150, 146, 0) 75%),
+    radial-gradient(80% 50% at 0% 100%, rgba(196, 184, 168, 0.55), rgba(196, 184, 168, 0) 75%),
+    radial-gradient(70% 45% at 100% 100%, rgba(110, 112, 106, 0.4), rgba(110, 112, 106, 0) 75%),
+    radial-gradient(60% 40% at 15% 15%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 75%),
+    linear-gradient(180deg, rgba(236, 236, 234, 0.7), rgba(222, 220, 216, 0.55));
+}
+
+.tx-plan--pro {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: linear-gradient(160deg, rgba(24, 26, 34, 0.92), rgba(10, 12, 18, 0.84)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 30px 60px -24px rgba(0, 0, 0, 0.65);
+  color: var(--color-on-dark);
+}
+
+.tx-plan__badge {
+  position: absolute;
+  top: var(--gap-s);
+  right: var(--gap-s);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.tx-plan__badge ~ .tx-plan__name {
+  padding-right: calc(110rem / 16);
+}
+
+.tx-plan__name {
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-semibold);
+  line-height: 1.2;
+}
+
+.tx-plan__who {
+  color: var(--color-text-muted);
+  font-size: var(--fs-body-s);
+  line-height: 1.4;
+}
+
+.tx-plan--pro .tx-plan__name {
+  color: var(--color-on-dark);
+}
+
+.tx-plan--pro .tx-plan__who,
+.tx-plan--pro .tx-price__per {
+  color: var(--color-on-dark-muted);
+}
+
+.tx-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 6px;
+  font-size: clamp(calc(34rem / 16), 2.7vw, calc(42rem / 16));
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.tx-price__n {
+  white-space: nowrap;
+}
+
+.tx-price__per {
+  color: var(--color-text-muted);
+  font-size: var(--fs-body);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.tx-sub {
+  min-height: 1.4em;
+  color: var(--color-text-muted);
+  font-size: var(--fs-body-s);
+  font-weight: 500;
+}
+
+.tx-plan--pro .tx-sub {
+  color: var(--color-on-dark-muted);
+}
+
+/* Quota : jauge lumineuse (même rendu que les jauges de « Trois dimensions ») + volume + recruteurs */
+.tx-quota {
+  display: grid;
+  gap: 6px;
+  padding: var(--gap-s) 0;
+  border-block: 1px solid rgba(17, 17, 17, 0.12);
+  font-size: var(--fs-body);
+}
+
+.tx-plan--pro .tx-quota {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.tx-gauge {
+  height: 6px;
+  margin-bottom: 6px;
+  border-radius: 99px;
+  background: rgba(17, 17, 17, 0.06);
+  box-shadow:
+    inset 0 1px 2px rgba(17, 17, 17, 0.12),
+    0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.tx-plan--pro .tx-gauge {
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.tx-gauge i {
+  position: relative;
+  display: block;
+  width: var(--wm);
+  height: 100%;
+  border-radius: inherit;
+  background: #ffffff;
+  box-shadow:
+    0 0 4px 1px rgba(255, 255, 255, 0.95),
+    0 0 12px 2px rgba(255, 255, 255, 0.7),
+    0 0 26px 4px rgba(255, 255, 255, 0.4);
+  transition: width 700ms var(--ease-out);
+}
+
+.tx-gauge i::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background: #ffffff;
+  box-shadow:
+    0 0 6px 2px rgba(255, 255, 255, 0.95),
+    0 0 16px 4px rgba(255, 255, 255, 0.6);
+}
+
+.tarifs4[data-period="a"] .tx-gauge i {
+  width: var(--wa);
+}
+
+.tx-quota__main,
+.tx-quota__rec {
+  font-size: var(--fs-body-s);
+  line-height: 1.4;
+}
+
+.tx-quota__main b {
+  font-weight: inherit;
+}
+
+.tx-quota__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(8rem / 16);
+  margin-top: 4px;
+}
+
+.tx-plan--pro .tx-quota__col {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.tx-quota__col {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: calc(14rem / 16);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.52);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+}
+
+.tx-qico {
+  width: 26px;
+  height: 26px;
+  color: var(--color-ink);
+}
+
+.tx-plan--pro .tx-qico {
+  color: var(--color-on-dark);
+}
+
+.tx-old {
+  margin-right: 6px;
+  color: var(--color-text-muted);
+  font-weight: 400;
+  text-decoration: line-through;
+}
+
+.tx-plan--pro .tx-old {
+  color: var(--color-on-dark-muted);
+}
+
+.tx-bonus {
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(17, 17, 17, 0.08);
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  vertical-align: 1px;
+}
+
+.tx-plan--pro .tx-bonus {
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--color-on-dark);
+}
+
+/* Liste des fonctions */
+.tx-list {
+  display: grid;
+  gap: calc(8rem / 16);
+  margin-bottom: var(--gap-s);
+  font-size: var(--fs-body-s);
+  line-height: 1.4;
+}
+
+.tx-list li {
+  position: relative;
+  padding-left: calc(22rem / 16);
+}
+
+.tx-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.45em;
+  width: 10px;
+  height: 6px;
+  border-left: 2px solid var(--color-ink);
+  border-bottom: 2px solid var(--color-ink);
+  transform: rotate(-45deg);
+}
+
+.tx-plan--pro .tx-list li::before {
+  border-color: #ffffff;
+}
+
+.tx-list b {
+  font-weight: var(--fw-semibold);
+}
+
+.tx-plan > .btn {
+  width: 100%;
+  height: auto;
+  min-height: 48px;
+  margin-top: auto;
+  padding: 12px var(--gap-m);
+  line-height: 1.25;
+  text-align: center;
+  white-space: normal;
+}
+
+.tx-plan .btn--outline {
+  border-color: rgba(255, 255, 255, 0.85);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.45));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 8px 18px -12px rgba(17, 17, 17, 0.35);
+}
+
+/* Sur la carte sombre, le verre est plus blanc pour que le bouton ait la même allure que les autres */
+.tx-plan--pro .btn--outline {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.86));
+}
+
+/* Survol : léger voile en transparence, le texte reste lisible */
+@media (hover: hover) {
+  .tx-plan .btn--outline:hover {
+    border-color: rgba(255, 255, 255, 0.85);
+    background:
+      linear-gradient(rgba(17, 17, 17, 0.07), rgba(17, 17, 17, 0.07)),
+      linear-gradient(160deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.45));
+    color: var(--color-ink);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      var(--shadow-lift);
+    transform: translateY(-1px);
+  }
+
+  .tx-plan--pro .btn--outline:hover {
+    background:
+      linear-gradient(rgba(17, 17, 17, 0.07), rgba(17, 17, 17, 0.07)),
+      linear-gradient(160deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.86));
+  }
+}
+
+/* Écran large : les textes d'intro ont la même hauteur, et la carte sombre dépasse en haut */
+@media (min-width: 62.0625rem) {
+  .tx-plans .tx-plan__who {
+    min-height: 5.6em;
+  }
+
+  /* La carte sombre dépasse en haut ; son contenu est redescendu d'autant pour rester aligné avec les autres */
+  .tx-plans .tx-plan--pro {
+    margin-top: calc(-1 * var(--gap-s));
+    padding-top: calc(32rem / 16 + var(--gap-s));
+  }
+}
+
+@media (max-width: 62rem) {
+  .tx-plans {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tx-units {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 40rem) {
+  .tx-plans {
+    grid-template-columns: 1fr;
+  }
+
+  .tx-pills {
+    width: 100%;
+  }
+
+  .tx-pill {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 0 calc(12rem / 16);
+  }
+
+  .tx-pill__note {
+    display: block;
+    margin: 0;
+    font-size: var(--fs-micro);
+  }
+
+  .tx-pill[data-period] {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    padding-block: 4px;
+  }
+}
+
+/* ---------- Comparatif : sous les cartes, chaque valeur alignée sous sa formule ---------- */
+.tx-cmpbar {
+  display: none;
+  justify-content: center;
+  margin-top: var(--gap-l);
+}
+
+.tarifs4.is-ready .tx-cmpbar {
+  display: flex;
+}
+
+.tx-cmpbtn {
+  gap: var(--gap-xs);
+}
+
+.tx-cmpbtn__chev {
+  transition: transform 300ms var(--ease-out);
+}
+
+.tx-cmpbtn[aria-expanded="true"] .tx-cmpbtn__chev {
+  transform: rotate(180deg);
+}
+
+.tx-cmp[hidden] {
+  display: none;
+}
+
+/* L'espace au-dessus est un padding (et non une marge) pour qu'il fasse partie de la hauteur animée */
+.tx-cmp {
+  padding-top: var(--gap-l);
+}
+
+.tx-cmp__scroll:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/* Noms des formules : restent collés sous le menu pendant le défilement */
+.tx-heads {
+  position: sticky;
+  top: calc(72rem / 16);
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--tx-gap);
+  padding: calc(10rem / 16) 0;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 12px;
+  background: var(--color-bg);   /* plein (sans flou) : rien ne passe au travers et rien ne « pop » pendant l'animation */
+  box-shadow: 0 8px 20px -14px rgba(17, 17, 17, 0.3);
+}
+
+.tx-heads__cell {
+  color: var(--color-ink);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+  text-align: left;
+}
+
+/* Titres de groupe : étiquettes du branding sur une bande */
+.tx-band {
+  margin-top: var(--gap-l);
+  padding: calc(14rem / 16) var(--gap-m);
+  border-radius: var(--radius-panel);
+  background: rgba(17, 17, 17, 0.06);
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-label);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.tx-row {
+  padding-block: calc(12rem / 16);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Libellé discret, valeur plus grande en dessous */
+.tx-row__label {
+  margin: 0 0 6px var(--gap-m);
+  color: var(--color-text-muted);
+  font-size: var(--fs-small);
+  line-height: 1.2;
+}
+
+.tx-row__vals {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--tx-gap);
+  padding-bottom: calc(12rem / 16);
+  font-size: var(--fs-body-s);
+}
+
+.tx-cell {
+  display: block;
+  color: var(--color-ink);
+  font-size: calc(15rem / 16);
+  line-height: 1.4;
+  text-align: left;
+}
+
+/* Même retrait à gauche que le texte des cartes : noms, valeurs et libellés tombent sur la même ligne verticale */
+.tx-cell,
+.tx-heads__cell {
+  padding-inline: var(--gap-m);
+}
+
+.tx-y {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.tx-n {
+  color: var(--color-grey-600);
+  font-weight: 400;
+}
+
+/* Écrans moins larges que les 4 colonnes de cartes : le comparatif défile sur le côté */
+@media (max-width: 62rem) {
+  .tx-cmp__scroll {
+    overflow-x: auto;
+  }
+
+  .tx-cmp__grid {
+    min-width: calc(680rem / 16);
+  }
+
+  .tx-heads {
+    position: static;
+  }
+}
+
+/* Mobile : colonnes serrées pour voir presque les quatre formules d'un coup */
+@media (max-width: 40rem) {
+  .tx-cmp {
+    --tx-gap: 6px;
+  }
+
+  .tx-cmp__grid {
+    min-width: calc(440rem / 16);
+  }
+
+  .tx-cell,
+  .tx-heads__cell {
+    padding-inline: var(--gap-xs);
+  }
+
+  .tx-row__label {
+    margin-left: var(--gap-xs);
+  }
+
+  .tx-band {
+    padding-inline: var(--gap-xs);
+  }
+
+  .tx-cell {
+    font-size: var(--fs-body-s);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tx-gauge i,
+  .tx-pill {
+    transition: none;
+  }
+}

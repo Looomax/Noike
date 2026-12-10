@@ -1,0 +1,364 @@
+/* V3 alternative : « Levez le voile » devient le hero, la navbar flotte par-dessus.
+   Tout est limité à body.v3 : l'original (index.html) n'est pas touché. */
+
+/* ---------- Navbar : totalement transparente (texte blanc) sur le hero, blanche dès qu'on en sort (classe hero-out posée par main.js) ---------- */
+.v3 .site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: transparent;
+  box-shadow: none;
+  transition: background-color 400ms var(--ease-out), box-shadow 400ms var(--ease-out);
+}
+
+.v3.hero-out .site-header {
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  backdrop-filter: blur(20px) saturate(1.4);
+  box-shadow: 0 1px 0 var(--color-border);
+}
+
+/* La barre garde la largeur et les marges du reste du site (.container) */
+.v3 .site-header__bar {
+  min-height: calc(72rem / 16);
+}
+
+.v3 .logo,
+.v3 .nav__link {
+  color: #fff;
+  transition: color 400ms var(--ease-out);
+}
+
+.v3.hero-out .logo,
+.v3.hero-out .nav__link {
+  color: var(--color-ink);
+}
+
+.v3 .site-header .btn--primary {
+  background: #fff;
+  border-color: #fff;
+  color: var(--color-ink);
+}
+
+.v3.hero-out .site-header .btn--primary {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: #fff;
+}
+
+.v3 .nav-toggle {
+  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.v3.hero-out .nav-toggle {
+  border-color: var(--color-border);
+  background: var(--color-white);
+  color: var(--color-ink);
+}
+
+.v3 .site-header :focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+@media (max-width: 53.75rem) {
+  .v3 .nav {
+    top: 100%;
+    left: 0;
+    right: 0;
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 0;
+    background: rgba(17, 17, 17, 0.88);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    backdrop-filter: blur(20px) saturate(1.4);
+  }
+
+  .v3.hero-out .nav {
+    border-top-color: var(--color-border);
+    background: var(--color-white);
+  }
+
+  .v3 .nav__link {
+    border-bottom-color: rgba(255, 255, 255, 0.15);
+  }
+
+  .v3.hero-out .nav__link {
+    border-bottom-color: var(--color-border);
+  }
+}
+
+/* ---------- Hero : « Levez le voile » en plein écran, épinglé dès le chargement ---------- */
+.v3 .voile {
+  --voile-h: 100vh;
+}
+
+@supports (height: 100svh) {
+  .v3 .voile {
+    --voile-h: 100svh;
+  }
+}
+
+.v3 .voile__sticky > .container {
+  width: 100%;
+  max-width: none;
+  padding-inline: 0;
+}
+
+.v3 .voile__card {
+  min-height: var(--voile-h);
+  border-radius: 0;
+}
+
+.v3 .voile__title .w {
+  display: inline-block;
+  animation: focus-in 900ms var(--ease-out) both;
+  animation-delay: calc(var(--i) * 80ms + 150ms);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .v3 .voile {
+    height: calc(var(--voile-h) + 160vh);
+  }
+
+  .v3 .voile__sticky {
+    position: sticky;
+    top: 0;
+  }
+}
+
+/* Mobile : le hero reste épinglé aussi */
+@media (max-width: 56.1875rem) {
+  .v3 .voile__layer,
+  .v3 .voile__glass {
+    height: 100%;
+  }
+
+  .v3 .voile__card::after {
+    background: linear-gradient(180deg, rgba(10, 12, 18, 0) 0, rgba(10, 12, 18, 0) 35%, rgba(10, 12, 18, 0.92) 78%);
+  }
+
+  .v3 .voile__content {
+    padding-top: 0;
+  }
+}
+
+/* ---------- Ancien hero, placé plus bas : pas d'animation au chargement (le H2 flou → net est géré comme les autres titres) ---------- */
+.v3 .hero--mid .hero__text,
+.v3 .hero--mid .hero__actions,
+.v3 .hero--mid .hero__note {
+  animation: none;
+}
+
+/* ---------- Paragraphe et bouton du hero : apparaissent au chargement (flou → net), après le titre ---------- */
+.v3 .voile__in {
+  animation: focus-in 900ms var(--ease-out) both;
+  animation-delay: calc(var(--n) * 120ms + 700ms);
+}
+
+/* Boutons du héros : ils apparaissent au scroll (.rv), pas à l'ouverture de la page */
+.voile .hero__actions {
+  animation: none;
+}
+
+/* V4 : espace entre sections doublé (18 % de la largeur, entre 144 px et 320 px) */
+.v4 {
+  --section-gap: clamp(9rem, 18vw, calc(320rem / 16));
+}
+
+/* V4 : l'icône « i » du comparatif se pose juste à droite du dernier mot du titre, même quand il passe sur deux lignes */
+.v4 .tiprow {
+  display: block;
+}
+
+.v4 .tiprow .display {
+  display: inline;
+}
+
+.v4 .tiprow .tip {
+  display: inline-block;
+  vertical-align: middle;
+  position: relative;
+  top: -0.1em;
+  margin-left: var(--gap-s);
+}
+
+/* Icône 20 % plus petite (28 px → 22,4 px) */
+.v4 .tiprow .tip__btn {
+  margin: calc((var(--control-height) - 22.4px) / -2);
+}
+
+.v4 .tiprow .tip__btn::before {
+  width: 22.4px;
+  height: 22.4px;
+  font-size: calc(11.2rem / 16);
+}
+
+/* Mobile : la bulle d'aide s'ouvre sous le titre, sur toute la largeur du conteneur (elle sortait de l'écran) */
+@media (max-width: 40rem) {
+  .v4 .tiprow {
+    position: relative;
+  }
+
+  .v4 .tiprow .tip {
+    position: static;
+  }
+
+  .v4 .tiprow .tip__bubble {
+    right: 0;
+    width: auto;
+    max-width: none;
+  }
+}
+
+/* V4 : le comparatif fait partie de la section Tarifs, il la suit de près */
+.v4 .tarifs4 + .compare-section {
+  margin-top: var(--gap-3xl);
+}
+
+/* V4 : pas de défilement doux tant que la page se charge (voir le script en tête de page) */
+html.is-loading {
+  scroll-behavior: auto;
+}
+
+/* Très gros texte (chiffres des étapes) */
+.big-text {
+  font-size: var(--fs-big);
+  font-weight: var(--fw-semibold);
+  line-height: 1;
+}
+
+/* V4 : « Vous démarrez seul » : pleine hauteur, fond blanc, les 3 étapes apparaissent une à une au scroll */
+.v4 {
+  --t: 0;   /* 0 = fond clair, 1 = fond noir : le script le fait varier quand « Vous démarrez seul » entre et sort de l'écran */
+  background: color-mix(in srgb, var(--color-primary-500) calc(var(--t) * 100%), var(--color-bg));
+}
+
+.v4 .seul {
+  --p: 1;
+  color: color-mix(in srgb, var(--color-on-dark) calc(var(--t) * 100%), var(--color-ink));
+}
+
+.v4 .seul .big-text {
+  color: color-mix(in srgb, color-mix(in srgb, var(--color-on-dark) 8%, transparent) calc(var(--t) * 100%), var(--color-ink));   /* sur le noir : blanc à 8 %, comme les liserés */
+}
+
+.v4 .seul h2,
+.v4 .seul h3 {
+  color: inherit;
+}
+
+.v4 .seul__sticky {
+  display: grid;
+  align-items: stretch;
+  min-height: 100svh;
+  padding-block: calc(var(--gap-3xl) + 56px) var(--gap-3xl);   /* 56 px : le menu fixe en haut */
+}
+
+/* Image de lumière du fond noir : un calque fixe, derrière tout, qui fait aussi le fond noir lui-même (noir + image) et apparaît avec --t : il reste donc toujours parfaitement synchrone avec le fond de la page */
+.v4 .seul::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--t);
+  background: var(--color-primary-500) url("/assets/img/light-background.jpg") top right -200px / 100% auto no-repeat;
+}
+
+.v4 .seul__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-rows: repeat(3, 1fr);
+  column-gap: var(--gap-xl);
+}
+
+/* Le titre partage la première rangée avec l'étape 1 (alignés), la phrase du centre d'aide reste en bas */
+.v4 .seul__head,
+.v4 .seul__steps {
+  display: contents;
+}
+
+.v4 .seul__head .split__title {
+  grid-area: 1 / 1;
+  align-self: center;
+}
+
+.v4 .seul__head .split__note {
+  grid-area: 3 / 1;
+  align-self: end;
+}
+
+.v4 .seul__step {
+  grid-column: 2;
+}
+
+.v4 .seul__step:first-child {
+  border-top: 0;
+}
+
+.v4 .seul__step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  align-items: center;
+  gap: var(--gap-l);
+  padding-block: var(--gap-l);
+  border-top: 1px solid color-mix(in srgb, currentColor 8%, transparent);
+}
+
+@media (min-width: 53.8125rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference) {
+  .v4 .seul {
+    height: calc(100svh + 200vh);
+  }
+
+  .v4 .seul__sticky {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+}
+
+@media (max-width: 53.75rem) {
+  .v4 .seul__grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+  }
+
+  .v4 .seul__head .split__title,
+  .v4 .seul__head .split__note {
+    grid-area: auto;
+  }
+
+  .v4 .seul__step {
+    grid-column: 1;
+  }
+
+  .v4 .seul__head .split__note {
+    order: 4;
+    padding-top: var(--gap-l);
+  }
+}
+
+/* Petit texte sous le titre d'une étape : même colonne que le titre (largeur inchangée), taille body */
+.v4 .seul__step {
+  align-content: center;
+  row-gap: 0;
+}
+
+.v4 .seul__step .big-text {
+  grid-row: 1 / span 2;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  height: 0;   /* le gros chiffre ne force pas la hauteur des rangées : sinon il écarte le titre et le texte */
+}
+
+.v4 .seul__step p {
+  grid-column: 2;
+  color: color-mix(in srgb, var(--color-on-dark-muted) calc(var(--t) * 100%), var(--color-ink));
+}

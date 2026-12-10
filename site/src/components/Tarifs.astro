@@ -1,0 +1,225 @@
+  <!-- V4 : section Tarifs refaite à partir de la page test du client (textes et prix repris tels quels) -->
+  <section class="tarifs tarifs4" id="tarifs" aria-labelledby="t-tarifs">
+    <div class="container">
+      <div class="dims2__head">
+        <h2 class="display" id="t-tarifs">Tarifs</h2>
+        <p class="dims2__lead">Chaque formule inclut des profils candidats complets. Les profils non utilisés sont reportés tant que l'abonnement est actif, et le mensuel est sans engagement.</p>
+      </div>
+
+      <div class="tx-bar">
+        <div class="tx-pills" role="tablist" aria-label="Grille tarifaire">
+          <button class="tx-pill" role="tab" type="button" id="tx-t-form" aria-controls="tx-p-form" aria-selected="true">Formules</button>
+          <button class="tx-pill" role="tab" type="button" id="tx-t-unit" aria-controls="tx-p-unit" aria-selected="false" tabindex="-1">Profil à l'unité</button>
+        </div>
+        <div class="tx-pills tx-period" role="group" aria-label="Période de facturation">
+          <button class="tx-pill" type="button" data-period="m" aria-pressed="true">Mensuel</button>
+          <button class="tx-pill" type="button" data-period="a" aria-pressed="false">Annuel<small class="tx-pill__note">2 mois offerts + profils en plus</small></button>
+        </div>
+      </div>
+
+      <div class="tx-panel" role="tabpanel" id="tx-p-form" aria-labelledby="tx-t-form">
+        <div class="tx-plans">
+        <article class="tx-plan">
+          <h3 class="tx-plan__name">Free</h3>
+          <p class="tx-plan__who">Pour toutes celles et ceux qui veulent découvrir Noike sur un vrai recrutement, sans carte bancaire.</p>
+          <p class="tx-price" data-p="m"><span class="tx-price__n">0 €</span></p>
+          <p class="tx-price" data-p="a"><span class="tx-price__n">0 €</span></p>
+          <p class="tx-sub" data-p="m">Sans carte bancaire</p>
+          <p class="tx-sub" data-p="a">Sans carte bancaire</p>
+          <div class="tx-quota">
+            <div class="tx-gauge" style="--wm:5%;--wa:3%" aria-hidden="true"><i></i></div>
+            <div class="tx-quota__row">
+              <div class="tx-quota__col">
+                <svg class="tx-qico" viewBox="32 32 192 192" fill="currentColor" aria-hidden="true"><path d="M224,40V76a8,8,0,0,1-16,0V48H180a8,8,0,0,1,0-16h36A8,8,0,0,1,224,40Zm-8,132a8,8,0,0,0-8,8v28H180a8,8,0,0,0,0,16h36a8,8,0,0,0,8-8V180A8,8,0,0,0,216,172ZM76,208H48V180a8,8,0,0,0-16,0v36a8,8,0,0,0,8,8H76a8,8,0,0,0,0-16ZM40,84a8,8,0,0,0,8-8V48H76a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8V76A8,8,0,0,0,40,84Zm136,92a8,8,0,0,1-6.41-3.19,52,52,0,0,0-83.2,0,8,8,0,1,1-12.8-9.62A67.94,67.94,0,0,1,101,141.51a40,40,0,1,1,53.94,0,67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,176,176Zm-48-40a24,24,0,1,0-24-24A24,24,0,0,0,128,136Z"/></svg>
+                <div>
+                  <p class="tx-quota__main" data-p="m"><b>2 profils, une seule fois</b></p>
+                  <p class="tx-quota__main" data-p="a"><b>2 profils, une seule fois</b></p>
+                </div>
+              </div>
+              <div class="tx-quota__col">
+                <svg class="tx-qico" viewBox="16 16 224 224" fill="currentColor" aria-hidden="true"><path d="M237.2,151.87v0a47.1,47.1,0,0,0-2.35-5.45L193.26,51.8a7.82,7.82,0,0,0-1.66-2.44,32,32,0,0,0-45.26,0A8,8,0,0,0,144,55V80H112V55a8,8,0,0,0-2.34-5.66,32,32,0,0,0-45.26,0,7.82,7.82,0,0,0-1.66,2.44L21.15,146.4a47.1,47.1,0,0,0-2.35,5.45v0A48,48,0,1,0,112,168V96h32v72a48,48,0,1,0,93.2-16.13ZM76.71,59.75a16,16,0,0,1,19.29-1v73.51a47.9,47.9,0,0,0-46.79-9.92ZM64,200a32,32,0,1,1,32-32A32,32,0,0,1,64,200ZM160,58.74a16,16,0,0,1,19.29,1l27.5,62.58A47.9,47.9,0,0,0,160,132.25ZM192,200a32,32,0,1,1,32-32A32,32,0,0,1,192,200Z"/></svg>
+                <p class="tx-quota__rec">1 recruteur inclus</p>
+              </div>
+            </div>
+          </div>
+          <ul class="tx-list">
+            <li><b>Profil complet et rapport d’analyse :</b> savoir qui vous allez rencontrer</li>
+            <li><b>Carte partageable :</b> le candidat repart avec son profil</li>
+          </ul>
+          <a class="btn btn--outline" href="#">Commencer gratuitement</a>
+        </article>
+        <article class="tx-plan">
+          <h3 class="tx-plan__name">Starter</h3>
+          <p class="tx-plan__who">Pour les dirigeants de TPE et les RH seuls qui recrutent quelques fois par an, sans outil compliqué.</p>
+          <p class="tx-price" data-p="m"><span class="tx-price__n">39 €</span> <span class="tx-price__per">par mois</span></p>
+          <p class="tx-price" data-p="a"><span class="tx-price__n">390 €</span> <span class="tx-price__per">par an</span></p>
+          <p class="tx-sub" data-p="m">Environ 7,80 € le profil</p>
+          <p class="tx-sub" data-p="a">Environ 5,57 € le profil</p>
+          <div class="tx-quota">
+            <div class="tx-gauge" style="--wm:12%;--wa:12%" aria-hidden="true"><i></i></div>
+            <div class="tx-quota__row">
+              <div class="tx-quota__col">
+                <svg class="tx-qico" viewBox="32 32 192 192" fill="currentColor" aria-hidden="true"><path d="M224,40V76a8,8,0,0,1-16,0V48H180a8,8,0,0,1,0-16h36A8,8,0,0,1,224,40Zm-8,132a8,8,0,0,0-8,8v28H180a8,8,0,0,0,0,16h36a8,8,0,0,0,8-8V180A8,8,0,0,0,216,172ZM76,208H48V180a8,8,0,0,0-16,0v36a8,8,0,0,0,8,8H76a8,8,0,0,0,0-16ZM40,84a8,8,0,0,0,8-8V48H76a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8V76A8,8,0,0,0,40,84Zm136,92a8,8,0,0,1-6.41-3.19,52,52,0,0,0-83.2,0,8,8,0,1,1-12.8-9.62A67.94,67.94,0,0,1,101,141.51a40,40,0,1,1,53.94,0,67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,176,176Zm-48-40a24,24,0,1,0-24-24A24,24,0,0,0,128,136Z"/></svg>
+                <div>
+                  <p class="tx-quota__main" data-p="m"><b>5 profils par mois</b></p>
+                  <p class="tx-quota__main" data-p="a"><span class="tx-old">60</span><b>70 profils par an</b><span class="tx-bonus">+10</span></p>
+                </div>
+              </div>
+              <div class="tx-quota__col">
+                <svg class="tx-qico" viewBox="16 16 224 224" fill="currentColor" aria-hidden="true"><path d="M237.2,151.87v0a47.1,47.1,0,0,0-2.35-5.45L193.26,51.8a7.82,7.82,0,0,0-1.66-2.44,32,32,0,0,0-45.26,0A8,8,0,0,0,144,55V80H112V55a8,8,0,0,0-2.34-5.66,32,32,0,0,0-45.26,0,7.82,7.82,0,0,0-1.66,2.44L21.15,146.4a47.1,47.1,0,0,0-2.35,5.45v0A48,48,0,1,0,112,168V96h32v72a48,48,0,1,0,93.2-16.13ZM76.71,59.75a16,16,0,0,1,19.29-1v73.51a47.9,47.9,0,0,0-46.79-9.92ZM64,200a32,32,0,1,1,32-32A32,32,0,0,1,64,200ZM160,58.74a16,16,0,0,1,19.29,1l27.5,62.58A47.9,47.9,0,0,0,160,132.25ZM192,200a32,32,0,1,1,32-32A32,32,0,0,1,192,200Z"/></svg>
+                <p class="tx-quota__rec">1 recruteur inclus</p>
+              </div>
+            </div>
+          </div>
+          <ul class="tx-list">
+            <li><b>Tout le Free, plus :</b></li>
+            <li><b>Grille d’entretien :</b> arriver avec les bonnes questions</li>
+            <li><b>Kanban :</b> voir où en est chaque candidat</li>
+            <li><b>Vivier :</b> garder les bons profils pour un prochain poste</li>
+            <li><b>Candidature directe :</b> un lien à mettre dans vos annonces</li>
+          </ul>
+          <a class="btn btn--outline" href="#">Choisir Starter</a>
+        </article>
+        <article class="tx-plan tx-plan--pro">
+          <span class="badge badge--dark tx-plan__badge">Le plus choisi</span>
+          <h3 class="tx-plan__name">Pro</h3>
+          <p class="tx-plan__who">Pour les PME et les cabinets qui recrutent régulièrement, à plusieurs, et présentent des profils à un client.</p>
+          <p class="tx-price" data-p="m"><span class="tx-price__n">149 €</span> <span class="tx-price__per">par mois</span></p>
+          <p class="tx-price" data-p="a"><span class="tx-price__n">1 490 €</span> <span class="tx-price__per">par an</span></p>
+          <p class="tx-sub" data-p="m">Environ 7,45 € le profil</p>
+          <p class="tx-sub" data-p="a">Environ 4,97 € le profil</p>
+          <div class="tx-quota">
+            <div class="tx-gauge" style="--wm:50%;--wa:50%" aria-hidden="true"><i></i></div>
+            <div class="tx-quota__row">
+              <div class="tx-quota__col">
+                <svg class="tx-qico" viewBox="32 32 192 192" fill="currentColor" aria-hidden="true"><path d="M224,40V76a8,8,0,0,1-16,0V48H180a8,8,0,0,1,0-16h36A8,8,0,0,1,224,40Zm-8,132a8,8,0,0,0-8,8v28H180a8,8,0,0,0,0,16h36a8,8,0,0,0,8-8V180A8,8,0,0,0,216,172ZM76,208H48V180a8,8,0,0,0-16,0v36a8,8,0,0,0,8,8H76a8,8,0,0,0,0-16ZM40,84a8,8,0,0,0,8-8V48H76a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8V76A8,8,0,0,0,40,84Zm136,92a8,8,0,0,1-6.41-3.19,52,52,0,0,0-83.2,0,8,8,0,1,1-12.8-9.62A67.94,67.94,0,0,1,101,141.51a40,40,0,1,1,53.94,0,67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,176,176Zm-48-40a24,24,0,1,0-24-24A24,24,0,0,0,128,136Z"/></svg>
+                <div>
+                  <p class="tx-quota__main" data-p="m"><b>20 profils par mois</b></p>
+                  <p class="tx-quota__main" data-p="a"><span class="tx-old">240</span><b>300 profils par an</b><span class="tx-bonus">+60</span></p>
+                </div>
+              </div>
+              <div class="tx-quota__col">
+                <svg class="tx-qico" viewBox="16 16 224 224" fill="currentColor" aria-hidden="true"><path d="M237.2,151.87v0a47.1,47.1,0,0,0-2.35-5.45L193.26,51.8a7.82,7.82,0,0,0-1.66-2.44,32,32,0,0,0-45.26,0A8,8,0,0,0,144,55V80H112V55a8,8,0,0,0-2.34-5.66,32,32,0,0,0-45.26,0,7.82,7.82,0,0,0-1.66,2.44L21.15,146.4a47.1,47.1,0,0,0-2.35,5.45v0A48,48,0,1,0,112,168V96h32v72a48,48,0,1,0,93.2-16.13ZM76.71,59.75a16,16,0,0,1,19.29-1v73.51a47.9,47.9,0,0,0-46.79-9.92ZM64,200a32,32,0,1,1,32-32A32,32,0,0,1,64,200ZM160,58.74a16,16,0,0,1,19.29,1l27.5,62.58A47.9,47.9,0,0,0,160,132.25ZM192,200a32,32,0,1,1,32-32A32,32,0,0,1,192,200Z"/></svg>
+                <p class="tx-quota__rec">3 recruteurs inclus</p>
+              </div>
+            </div>
+          </div>
+          <ul class="tx-list">
+            <li><b>Tout le Starter, plus :</b></li>
+            <li><b>Profil cible :</b> décrire le poste avec le manager</li>
+            <li><b>Comparaisons :</b> chaque candidat face au poste et aux autres, sans classement automatique</li>
+            <li><b>Analyse du CV :</b> compléter le profil</li>
+            <li><b>Rapport candidat–poste :</b> expliquer en quoi le profil correspond au poste</li>
+            <li><b>Espace client et synthèses :</b> présenter vos candidats</li>
+          </ul>
+          <a class="btn btn--outline" href="#">Choisir Pro</a>
+        </article>
+        <article class="tx-plan">
+          <h3 class="tx-plan__name">Entreprise</h3>
+          <p class="tx-plan__who">Pour les cabinets et les équipes RH à gros volume, qui présentent les profils sous leur propre marque.</p>
+          <p class="tx-price" data-p="m"><span class="tx-price__n">249 €</span> <span class="tx-price__per">par mois</span></p>
+          <p class="tx-price" data-p="a"><span class="tx-price__n">2 490 €</span> <span class="tx-price__per">par an</span></p>
+          <p class="tx-sub" data-p="m">Environ 6,23 € le profil</p>
+          <p class="tx-sub" data-p="a">Environ 4,15 € le profil</p>
+          <div class="tx-quota">
+            <div class="tx-gauge" style="--wm:100%;--wa:100%" aria-hidden="true"><i></i></div>
+            <div class="tx-quota__row">
+              <div class="tx-quota__col">
+                <svg class="tx-qico" viewBox="32 32 192 192" fill="currentColor" aria-hidden="true"><path d="M224,40V76a8,8,0,0,1-16,0V48H180a8,8,0,0,1,0-16h36A8,8,0,0,1,224,40Zm-8,132a8,8,0,0,0-8,8v28H180a8,8,0,0,0,0,16h36a8,8,0,0,0,8-8V180A8,8,0,0,0,216,172ZM76,208H48V180a8,8,0,0,0-16,0v36a8,8,0,0,0,8,8H76a8,8,0,0,0,0-16ZM40,84a8,8,0,0,0,8-8V48H76a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8V76A8,8,0,0,0,40,84Zm136,92a8,8,0,0,1-6.41-3.19,52,52,0,0,0-83.2,0,8,8,0,1,1-12.8-9.62A67.94,67.94,0,0,1,101,141.51a40,40,0,1,1,53.94,0,67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,176,176Zm-48-40a24,24,0,1,0-24-24A24,24,0,0,0,128,136Z"/></svg>
+                <div>
+                  <p class="tx-quota__main" data-p="m"><b>40 profils par mois</b></p>
+                  <p class="tx-quota__main" data-p="a"><span class="tx-old">480</span><b>600 profils par an</b><span class="tx-bonus">+120</span></p>
+                </div>
+              </div>
+              <div class="tx-quota__col">
+                <svg class="tx-qico" viewBox="16 16 224 224" fill="currentColor" aria-hidden="true"><path d="M237.2,151.87v0a47.1,47.1,0,0,0-2.35-5.45L193.26,51.8a7.82,7.82,0,0,0-1.66-2.44,32,32,0,0,0-45.26,0A8,8,0,0,0,144,55V80H112V55a8,8,0,0,0-2.34-5.66,32,32,0,0,0-45.26,0,7.82,7.82,0,0,0-1.66,2.44L21.15,146.4a47.1,47.1,0,0,0-2.35,5.45v0A48,48,0,1,0,112,168V96h32v72a48,48,0,1,0,93.2-16.13ZM76.71,59.75a16,16,0,0,1,19.29-1v73.51a47.9,47.9,0,0,0-46.79-9.92ZM64,200a32,32,0,1,1,32-32A32,32,0,0,1,64,200ZM160,58.74a16,16,0,0,1,19.29,1l27.5,62.58A47.9,47.9,0,0,0,160,132.25ZM192,200a32,32,0,1,1,32-32A32,32,0,0,1,192,200Z"/></svg>
+                <p class="tx-quota__rec">5 recruteurs inclus</p>
+              </div>
+            </div>
+          </div>
+          <ul class="tx-list">
+            <li><b>Tout le Pro, plus :</b></li>
+            <li><b>Marque blanche :</b> les profils à vos couleurs</li>
+            <li><b>Rôles fins :</b> décider qui voit quoi dans l’équipe</li>
+            <li><b>Exports :</b> récupérer vos profils et synthèses dans vos propres outils</li>
+            <li><b>Accompagnement :</b> former vos recruteurs au démarrage</li>
+          </ul>
+          <a class="btn btn--outline" href="#">Choisir Entreprise</a>
+        </article>
+        </div>
+        <p class="tx-note">Prix hors taxes. Profil supplémentaire à 10 € au-delà du quota, recruteur supplémentaire à 15 € par mois.</p>
+
+        <div class="tx-cmpbar">
+          <button class="btn btn--outline tx-cmpbtn" type="button" id="tx-cmp-btn" aria-expanded="true" aria-controls="tx-cmp">
+            <span class="tx-cmpbtn__label">Comparer les formules en détail</span>
+            <svg class="tx-cmpbtn__chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+        <div class="tx-cmp" id="tx-cmp">
+          <div class="tx-cmp__scroll" tabindex="0" role="region" aria-label="Comparatif des formules (défilement horizontal)">
+            <div class="tx-cmp__grid" role="table" aria-label="Comparatif des formules">
+              <div class="tx-heads" role="row"><span class="tx-heads__cell" role="columnheader">Free</span><span class="tx-heads__cell" role="columnheader">Starter</span><span class="tx-heads__cell" role="columnheader">Pro</span><span class="tx-heads__cell" role="columnheader">Entreprise</span></div>
+          <p class="tx-band" role="presentation">Prix et volumes</p>
+          <div class="tx-row" role="row"><p class="tx-row__label" role="rowheader">Prix</p><div class="tx-row__vals" role="none"><span class="tx-cell" role="cell">0 €</span><span class="tx-cell" role="cell"><span data-p="m">39 € par mois</span><span data-p="a"><s class="tx-old">468 €</s> 390 € par an</span></span><span class="tx-cell" role="cell"><span data-p="m">149 € par mois</span><span data-p="a"><s class="tx-old">1 788 €</s> 1 490 € par an</span></span><span class="tx-cell" role="cell"><span data-p="m">249 € par mois</span><span data-p="a"><s class="tx-old">2 988 €</s> 2 490 € par an</span></span></div></div>
+          <div class="tx-row" role="row"><p class="tx-row__label" role="rowheader">Profils inclus</p><div class="tx-row__vals" role="none"><span class="tx-cell" role="cell">2, une fois</span><span class="tx-cell" role="cell"><span data-p="m">5 par mois</span><span data-p="a"><s class="tx-old">60</s> 70 par an</span></span><span class="tx-cell" role="cell"><span data-p="m">20 par mois</span><span data-p="a"><s class="tx-old">240</s> 300 par an</span></span><span class="tx-cell" role="cell"><span data-p="m">40 par mois</span><span data-p="a"><s class="tx-old">480</s> 600 par an</span></span></div></div>
+          <div class="tx-row" role="row"><p class="tx-row__label" role="rowheader">Prix par profil</p><div class="tx-row__vals" role="none"><span class="tx-cell" role="cell">Gratuit</span><span class="tx-cell" role="cell"><span data-p="m">environ 7,80 €</span><span data-p="a"><s class="tx-old">7,80 €</s> 5,57 €</span></span><span class="tx-cell" role="cell"><span data-p="m">environ 7,45 €</span><span data-p="a"><s class="tx-old">7,45 €</s> 4,97 €</span></span><span class="tx-cell" role="cell"><span data-p="m">environ 6,23 €</span><span data-p="a"><s class="tx-old">6,23 €</s> 4,15 €</span></span></div></div>
+          <div class="tx-row" role="row"><p class="tx-row__label" role="rowheader">Prix par profil supp.</p><div class="tx-row__vals" role="none"><span class="tx-cell" role="cell">10 €</span><span class="tx-cell" role="cell"><span data-p="m">8,82 €</span><span data-p="a"><s class="tx-old">8,82 €</s> 6,63 €</span></span><span class="tx-cell" role="cell"><span data-p="m">8,37 €</span><span data-p="a"><s class="tx-old">8,37 €</s> 5,81 €</span></span><span class="tx-cell" role="cell"><span data-p="m">7,01 €</span><span data-p="a"><s class="tx-old">7,01 €</s> 4,37 €</span></span></div></div>
+          <div class="tx-row" role="row"><p class="tx-row__label" role="rowheader">Recruteurs inclus</p><div class="tx-row__vals" role="none"><span class="tx-cell" role="cell">1</span><span class="tx-cell" role="cell">1</span><span class="tx-cell" role="cell">3</span><span class="tx-cell" role="cell">5</span></div></div>
+          <div class="tx-row" role="row"><p class="tx-row__label" role="rowheader">Report des profils non utilisés</p><div class="tx-row__vals" role="none"><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span></div></div>
+          <p class="tx-band" role="presentation">Connaître la personne</p>
+          <div class="tx-row" role="row"><p class="tx-row__label" role="rowheader">Profil complet et rapport d’analyse</p><div class="tx-row__vals" role="none"><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span></div></div>
+          <div class="tx-row" role="row"><p class="tx-row__label" role="rowheader">Grille d’entretien</p><div class="tx-row__vals" role="none"><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span></div></div>
+          <div class="tx-row" role="row"><p class="tx-row__label" role="rowheader">Carte partageable</p><div class="tx-row__vals" role="none"><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span></div></div>
+          <p class="tx-band" role="presentation">Suivre vos recrutements</p>
+          <div class="tx-row" role="row"><p class="tx-row__label" role="rowheader">Kanban et vivier</p><div class="tx-row__vals" role="none"><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span></div></div>
+          <div class="tx-row" role="row"><p class="tx-row__label" role="rowheader">Candidature directe</p><div class="tx-row__vals" role="none"><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span></div></div>
+          <p class="tx-band" role="presentation">Choisir et présenter</p>
+          <div class="tx-row" role="row"><p class="tx-row__label" role="rowheader">Profil cible et comparaisons</p><div class="tx-row__vals" role="none"><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span></div></div>
+          <div class="tx-row" role="row"><p class="tx-row__label" role="rowheader">Analyse du CV</p><div class="tx-row__vals" role="none"><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span></div></div>
+          <div class="tx-row" role="row"><p class="tx-row__label" role="rowheader">Rapport candidat–poste</p><div class="tx-row__vals" role="none"><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span></div></div>
+          <div class="tx-row" role="row"><p class="tx-row__label" role="rowheader">Espace client et synthèses</p><div class="tx-row__vals" role="none"><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span></div></div>
+          <p class="tx-band" role="presentation">Travailler à grande échelle</p>
+          <div class="tx-row" role="row"><p class="tx-row__label" role="rowheader">Marque blanche</p><div class="tx-row__vals" role="none"><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span></div></div>
+          <div class="tx-row" role="row"><p class="tx-row__label" role="rowheader">Exports</p><div class="tx-row__vals" role="none"><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span></div></div>
+          <div class="tx-row" role="row"><p class="tx-row__label" role="rowheader">Rôles fins</p><div class="tx-row__vals" role="none"><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span></div></div>
+          <div class="tx-row" role="row"><p class="tx-row__label" role="rowheader">Accompagnement au démarrage</p><div class="tx-row__vals" role="none"><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-n" aria-label="non inclus">—</span></span><span class="tx-cell" role="cell"><span class="tx-y" aria-label="inclus">✓</span></span></div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="tx-panel" role="tabpanel" id="tx-p-unit" data-no-period aria-labelledby="tx-t-unit">
+        <p class="tx-intro">Pour aller au-delà de votre formule sans changer de palier. Chaque profil comprend les 3 tests, le profil complet et son rapport d'analyse et la carte partageable, plus la grille d'entretien à partir du Starter.</p>
+        <div class="tx-units">
+          <article class="tx-plan">
+            <h3 class="tx-plan__name">2 profils offerts</h3>
+            <p class="tx-plan__who">Pour découvrir Noike sur un vrai recrutement</p>
+            <p class="tx-price"><span class="tx-price__n">0 €</span></p>
+            <p class="tx-sub">Sans carte bancaire</p>
+            <ul class="tx-list"><li>Une seule fois, à l'inscription</li><li>Profil complet et rapport d'analyse</li></ul>
+            <a class="btn btn--outline" href="#">Commencer gratuitement</a>
+          </article>
+          <article class="tx-plan tx-plan--pro">
+            <h3 class="tx-plan__name">Profil supplémentaire</h3>
+            <p class="tx-plan__who">Un candidat de plus que prévu ce mois-ci</p>
+            <p class="tx-price"><span class="tx-price__n">10 €</span> <span class="tx-price__per">le profil</span></p>
+            <p class="tx-sub">Tarif dégressif en fonction de l’abonnement</p>
+            <ul class="tx-list"><li>Débloqué en un clic, au-delà du quota</li><li>Le même profil complet que dans votre formule</li></ul>
+            <a class="btn btn--outline" href="#">Ajouter un profil</a>
+          </article>
+          <article class="tx-plan">
+            <h3 class="tx-plan__name">Recruteur supplémentaire</h3>
+            <p class="tx-plan__who">Un collègue de plus dans l'équipe</p>
+            <p class="tx-price"><span class="tx-price__n">15 €</span> <span class="tx-price__per">par mois</span></p>
+            <p class="tx-sub">Sur toutes les formules payantes</p>
+            <ul class="tx-list"><li>Accès à tous vos candidats et postes</li><li>Sans engagement, retiré quand vous voulez</li></ul>
+            <a class="btn btn--outline" href="#">Ajouter un recruteur</a>
+          </article>
+        </div>
+                <p class="tx-box">Quota épuisé ? Le candidat passe quand même ses tests et reçoit toujours son profil. Vous pouvez débloquer le profil complet pour 10 € ou passez à la formule supérieure.</p>
+      </div>
+    </div>
+  </section>
+
