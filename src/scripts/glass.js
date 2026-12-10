@@ -310,6 +310,7 @@ void main() {
   function create(img, canvas, opts) {
   const gl = canvas.getContext("webgl2", { alpha: false, antialias: false });
   if (!gl) { canvas.remove(); return; }
+  canvas.style.visibility = "hidden";   // un canvas WebGL non dessiné est noir : on le cache jusqu'au premier dessin (sinon il masque la photo si le décodage est lent)
 
   function compile(type, code) {
     const s = gl.createShader(type);
@@ -433,6 +434,7 @@ void main() {
     gl.uniform2f(P.u.u_dir, 0, 0);
     gl.uniform1f(P.u.u_fw, 0.4 * w);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+    canvas.style.visibility = "";
   }
   const schedule = () => { if (!raf) raf = requestAnimationFrame(draw); };
 
