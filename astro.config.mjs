@@ -31,6 +31,8 @@ const maquette = {
 };
 
 export default defineConfig({
+  // En ligne (GitHub Pages) le site est dans /Noike ; en local, à la racine. Réglé par la variable PAGES_BASE (voir .github/workflows).
+  base: process.env.PAGES_BASE || '/',
   // Garde les espaces du HTML tels quels (sinon un espace avant une bulle d'aide disparaît : 3 px d'écart avec la maquette)
   compressHTML: false,
   server: { port: 4321 },
