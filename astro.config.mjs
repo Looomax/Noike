@@ -31,6 +31,8 @@ const maquette = {
 };
 
 export default defineConfig({
+  // Garde les espaces du HTML tels quels (sinon un espace avant une bulle d'aide disparaît : 3 px d'écart avec la maquette)
+  compressHTML: false,
   server: { port: 8004 },
   vite: { plugins: [maquette] },
 });
