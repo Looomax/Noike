@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// En développement seulement : http://localhost:8004/maquette/ affiche l'ancien site (dossier ../maquette).
+// En développement seulement : http://localhost:4321/maquette/ affiche l'ancien site (dossier ../maquette).
 // Absent du site final (rien n'est copié dans dist/).
 const racine = fileURLToPath(new URL('../maquette/', import.meta.url));
 const types = {
@@ -33,6 +33,6 @@ const maquette = {
 export default defineConfig({
   // Garde les espaces du HTML tels quels (sinon un espace avant une bulle d'aide disparaît : 3 px d'écart avec la maquette)
   compressHTML: false,
-  server: { port: 8004 },
+  server: { port: 4321 },
   vite: { plugins: [maquette] },
 });
