@@ -1,0 +1,41 @@
+  <!-- V3 : « Levez le voile » est le hero. À l'arrivée : seulement le titre, le verre sur le visage. Au chargement : titre et paragraphe. Au scroll : le verre se retire et les 3 cartes apparaissent en même temps, puis le bouton. Menu transparent (texte blanc), blanc après le hero. -->
+  <section class="voile" id="hero" data-voile data-voile-delay="0.15" data-glass-start="0.05" data-glass-end="0.6" aria-labelledby="t-voile">
+    <div class="voile__sticky">
+      <div class="container">
+        <div class="voile__card on-dark">
+          <!-- Photo lever-voile (personne nette) ; le verre liquide (canvas ajouté par js/glass.js) la recouvre puis se retire pendant le scroll -->
+          <img class="voile__layer voile__layer--1" src="/assets/img/lever-voile.jpg" alt="" width="2613" height="1254">
+          <div class="voile__content">
+            <h1 class="voile__title" id="t-voile"><span class="w" style="--i:0">Découvrez</span> <span class="w" style="--i:1">qui</span> <span class="w" style="--i:2">vous</span> <span class="w" style="--i:3">allez</span> <span class="w" style="--i:4">rencontrer.</span></h1>
+            <p class="voile__text voile__in" style="--n:0">Trois angles pour comprendre une personne, des questionnaires issus de la recherche publique. La décision reste la vôtre.</p>
+            <div class="reads" role="img" aria-label="Aperçu : trois cartes de lecture, personnalité, motivations et raisonnement, dont une signale un désaccord entre évaluateurs">
+              <div class="read rv" style="--s:.12;--d:.30" aria-hidden="true">
+                <p class="read__label">Personnalité</p>
+                <div class="sk-row"><i class="sk sk--dark" style="--w:62%"></i><i class="sk sk--lit" style="--w:24%"></i></div>
+                <div class="sk-row"><i class="sk sk--dark" style="--w:38%"></i><i class="sk sk--lit" style="--w:30%"></i></div>
+                <div class="sk-row"><i class="sk sk--dark" style="--w:70%"></i><i class="sk sk--lit" style="--w:18%"></i></div>
+                <span class="badge badge--dark">À discuter</span>
+                <div class="sk-row"><i class="sk sk--dark" style="--w:55%"></i><i class="sk sk--lit" style="--w:28%"></i></div>
+              </div>
+              <div class="read rv" style="--s:.24;--d:.30" aria-hidden="true">
+                <p class="read__label">Motivations</p>
+                <div class="sk-row"><i class="sk sk--dark" style="--w:48%"></i><i class="sk sk--lit" style="--w:34%"></i></div>
+                <div class="sk-row"><i class="sk sk--dark" style="--w:66%"></i><i class="sk sk--lit" style="--w:20%"></i></div>
+                <div class="sk-row"><i class="sk sk--dark" style="--w:40%"></i><i class="sk sk--lit" style="--w:32%"></i></div>
+              </div>
+              <div class="read rv" style="--s:.36;--d:.30" aria-hidden="true">
+                <p class="read__label">Raisonnement</p>
+                <div class="sk-row"><i class="sk sk--dark" style="--w:58%"></i><i class="sk sk--lit" style="--w:26%"></i></div>
+                <div class="sk-row"><i class="sk sk--dark" style="--w:44%"></i><i class="sk sk--lit" style="--w:30%"></i></div>
+              </div>
+            </div>
+            <div class="hero__actions rv" style="--s:.46;--d:.15">
+              <a class="btn btn--light" href="#">Commencer gratuitement</a>
+              <a class="btn btn--ghost-light" href="#">Voir un profil exemple</a>
+            </div>
+            <p class="voile__text rv" style="--s:.54;--d:.12;font-size:var(--fs-small)">2 candidats offerts, profil complet, sans carte bancaire. Ensuite, dès 39&nbsp;€ par mois.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>

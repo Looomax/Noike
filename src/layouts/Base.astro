@@ -22,10 +22,28 @@ const { title, description } = Astro.props;
   <title>{title}</title>
   {description && <meta name="description" content={description}>}
   <meta name="theme-color" content="#f7f7f7">
+  <script is:inline>
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("js-anim");
+    }
+    /* Pendant le chargement, pas de défilement doux : Safari glissait vers le bas en restaurant la position après un rechargement */
+    document.documentElement.classList.add("is-loading");
+    window.addEventListener("load", function () {
+      setTimeout(function () { document.documentElement.classList.remove("is-loading"); }, 300);
+    });
+  </script>
   <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/suse-latin.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body class="v3 v4">
   <slot />
+  <script>
+    import "../scripts/main.js";
+    import "../scripts/guide.js";
+    import "../scripts/page.js";
+    import "../scripts/tarifs4.js";
+    import "../scripts/seul4.js";
+    import "../scripts/glass.js";
+  </script>
 </body>
 </html>
