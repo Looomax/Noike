@@ -198,6 +198,23 @@
   font-size: calc(11.2rem / 16);
 }
 
+/* Mobile : la bulle d'aide s'ouvre sous le titre, sur toute la largeur du conteneur (elle sortait de l'écran) */
+@media (max-width: 40rem) {
+  .v4 .tiprow {
+    position: relative;
+  }
+
+  .v4 .tiprow .tip {
+    position: static;
+  }
+
+  .v4 .tiprow .tip__bubble {
+    right: 0;
+    width: auto;
+    max-width: none;
+  }
+}
+
 /* V4 : le comparatif fait partie de la section Tarifs, il la suit de près */
 .v4 .tarifs4 + .compare-section {
   margin-top: var(--gap-3xl);
